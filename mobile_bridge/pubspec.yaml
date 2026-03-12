@@ -1,0 +1,15 @@
+﻿name: swim_physio_mobile
+description: SwimPhysio Protocol Tester
+version: 1.0.0+1
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  watch_connectivity_garmin: ^0.1.12
+  provider: ^6.1.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
