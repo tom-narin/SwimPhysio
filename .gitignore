@@ -1,0 +1,5 @@
+﻿garmin_app/bin/
+build/
+.dart_tool/
+.pub-cache/
+*.exe

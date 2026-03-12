@@ -1,0 +1,8 @@
+﻿<resources>
+    <drawables>
+        <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    </drawables>
+    <strings>
+        <string id="AppName">SwimPhysio</string>
+    </strings>
+</resources>
