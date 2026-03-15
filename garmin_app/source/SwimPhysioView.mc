@@ -51,28 +51,33 @@ class SwimPhysioView extends WatchUi.View {
         dc.drawText(w / 2, 30, Graphics.FONT_SMALL, timeStr, Graphics.TEXT_JUSTIFY_CENTER);
 
         // --- 2. CMD ---
+        var tinyH = dc.getFontHeight(Graphics.FONT_TINY);
         dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h / 2 - 10, Graphics.FONT_TINY, "CMD: " + app.lastCmd, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(w / 2, 3 * tinyH, Graphics.FONT_TINY, "CMD: " + app.lastCmd, Graphics.TEXT_JUSTIFY_CENTER);
 
         // --- 3. HR (Bottom Left) ---
-        var valY = h / 2 + 30;
-        var labY = valY + 30;
+        var xtinyH = dc.getFontHeight(Graphics.FONT_XTINY);
+        var valFont = Graphics.FONT_LARGE;
+        var valH = dc.getFontHeight(valFont);
+        
+        var valY = h / 2 - 5; // Moved up significantly
+        var labY = valY + valH - 5; // Positioned relative to value font height
         
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2 - 55, valY, Graphics.FONT_MEDIUM, lastHr.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(w / 2 - 55, valY, valFont, lastHr.toString(), Graphics.TEXT_JUSTIFY_CENTER);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2 - 55, labY, Graphics.FONT_XTINY, "BPM", Graphics.TEXT_JUSTIFY_CENTER);
 
         // --- 4. LAPS (Bottom Right) ---
         dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2 + 55, valY, Graphics.FONT_MEDIUM, app.manualLaps.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(w / 2 + 55, valY, valFont, app.manualLaps.toString(), Graphics.TEXT_JUSTIFY_CENTER);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2 + 55, labY, Graphics.FONT_XTINY, "LAPS", Graphics.TEXT_JUSTIFY_CENTER);
         
         // --- 5. SYNC STATUS ---
         var hasPhone = System.getDeviceSettings().phoneConnected;
         dc.setColor(hasPhone ? Graphics.COLOR_GREEN : Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h - 30, Graphics.FONT_XTINY, hasPhone ? "PHONE: OK" : "PHONE: WAIT", Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(w / 2, h - (2 * xtinyH) - 10, Graphics.FONT_XTINY, hasPhone ? "PHONE: OK" : "PHONE: WAIT", Graphics.TEXT_JUSTIFY_CENTER);
         
         // --- 6. COUNTDOWN ---
         if (app.countdownValue > 0) {
