@@ -4,58 +4,104 @@ import Toybox.Sensor;
 import Toybox.Timer;
 import Toybox.Communications;
 import Toybox.Activity;
+import Toybox.Application;
+import Toybox.System;
+import Toybox.Time;
 
 class SwimPhysioView extends WatchUi.View {
     var timer;
     var lastHr = 0;
-    var strokes = 0;
-    var duration = 0;
-    var speed = 0.0;
-    var laps = 0;
-
+    var version = "V0.02";
+    
     function initialize() {
         View.initialize();
         timer = new Timer.Timer();
     }
-    function onShow() {
-        timer.start(method(:onTimer), 1000, true);
+    
+    function onShow() as Void { 
+        timer.start(method(:onTimer), 1000, true); 
     }
-    function onUpdate(dc) {
+    
+    function onUpdate(dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
+        
+        var app = Application.getApp();
+        var actInfo = Activity.getActivityInfo();
+        var info = Sensor.getInfo();
+        if (info != null && info.heartRate != null) { lastHr = info.heartRate; }
+
+        // --- VERSION ---
+        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w/2 - 80, 5, Graphics.FONT_XTINY, version, Graphics.TEXT_JUSTIFY_LEFT);
+
+        // --- 1. TIMER (TOP - FONT_SMALL) ---
+        var durMs = 0;
+        if (actInfo != null && actInfo.timerTime != null) {
+            durMs = actInfo.timerTime;
+        }
+        var minutes = durMs / 60000;
+        var seconds = (durMs / 1000) % 60;
+        var hundredths = (durMs / 10) % 100;
+        var timeStr = minutes.format("%d") + ":" + seconds.format("%02d") + "." + hundredths.format("%02d");
+        
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        var info = Sensor.getInfo();
-        var actInfo = Activity.getActivityInfo();
+        dc.drawText(w / 2, 30, Graphics.FONT_SMALL, timeStr, Graphics.TEXT_JUSTIFY_CENTER);
+
+        // --- 2. CMD ---
+        dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, h / 2 - 10, Graphics.FONT_TINY, "CMD: " + app.lastCmd, Graphics.TEXT_JUSTIFY_CENTER);
+
+        // --- 3. HR (Bottom Left) ---
+        var valY = h / 2 + 30;
+        var labY = valY + 30;
         
-        if (info.heartRate != null) { lastHr = info.heartRate; }
-        if (actInfo has :swimStrokeCount && actInfo.swimStrokeCount != null) { strokes = actInfo.swimStrokeCount; }
-        if (actInfo.elapsedTime != null) { duration = actInfo.elapsedTime / 1000; }
-        if (actInfo has :currentSpeed && actInfo.currentSpeed != null) { speed = actInfo.currentSpeed; }
-        if (actInfo has :lapCount && actInfo.lapCount != null) { laps = actInfo.lapCount; }
+        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2 - 55, valY, Graphics.FONT_MEDIUM, lastHr.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2 - 55, labY, Graphics.FONT_XTINY, "BPM", Graphics.TEXT_JUSTIFY_CENTER);
+
+        // --- 4. LAPS (Bottom Right) ---
+        dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2 + 55, valY, Graphics.FONT_MEDIUM, app.manualLaps.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2 + 55, labY, Graphics.FONT_XTINY, "LAPS", Graphics.TEXT_JUSTIFY_CENTER);
         
-        dc.drawText(dc.getWidth() / 2, dc.getHeight() / 2 - 25, Graphics.FONT_NUMBER_THAI_HOT, lastHr.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+        // --- 5. SYNC STATUS ---
+        var hasPhone = System.getDeviceSettings().phoneConnected;
+        dc.setColor(hasPhone ? Graphics.COLOR_GREEN : Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, h - 30, Graphics.FONT_XTINY, hasPhone ? "PHONE: OK" : "PHONE: WAIT", Graphics.TEXT_JUSTIFY_CENTER);
         
-        var statsY = dc.getHeight() - 50;
-        var subText = "SPD: " + speed.format("%.1f") + " | LAPS: " + laps + " | STK: " + strokes;
-        dc.drawText(dc.getWidth() / 2, statsY, Graphics.FONT_XTINY, subText, Graphics.TEXT_JUSTIFY_CENTER);
+        // --- 6. COUNTDOWN ---
+        if (app.countdownValue > 0) {
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+            dc.fillRectangle(0, 0, w, h);
+            dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h / 2 - 20, Graphics.FONT_MEDIUM, app.countdownValue.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+        }
     }
-    function onTimer() {
+    
+    function onTimer() as Void {
         var info = Sensor.getInfo();
         var actInfo = Activity.getActivityInfo();
-        var msg = {
+        var app = Application.getApp();
+
+        var hr = (info != null && info.heartRate != null) ? info.heartRate : 0;
+        var dur = (actInfo != null && actInfo.timerTime != null) ? actInfo.timerTime : 0;
+
+        // Simplified transmission
+        Communications.transmit({
             "type" => "status",
-            "hr" => info.heartRate != null ? info.heartRate : 0,
-            "stk" => (actInfo has :swimStrokeCount && actInfo.swimStrokeCount != null) ? actInfo.swimStrokeCount : 0,
-            "spd" => (actInfo has :currentSpeed && actInfo.currentSpeed != null) ? actInfo.currentSpeed : 0.0,
-            "laps" => (actInfo has :lapCount && actInfo.lapCount != null) ? actInfo.lapCount : 0,
-            "dur" => actInfo.elapsedTime != null ? actInfo.elapsedTime : 0
-        };
-        Communications.transmit(msg, null, new CommsListener());
+            "ver" => version,
+            "hr" => hr, "laps" => app.manualLaps, "dur" => dur
+        }, null, app.commsListener);
+        
         WatchUi.requestUpdate();
     }
-    function onHide() { timer.stop(); }
-}
-class CommsListener extends Communications.ConnectionListener {
-    function onComplete() { }
-    function onError() { }
+    
+    function onHide() as Void {
+        timer.stop();
+    }
 }

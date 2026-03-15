@@ -1,6 +1,6 @@
-﻿# SwimPhysio Communication Protocol (v1.0)
+# SwimPhysio Communication Protocol (V0.02)
 
-This protocol defines the real-time data exchange between the **SwimPhysio Mobile App** (Flutter) and the **SwimPhysio Watch App** (Garmin Connect IQ).
+This protocol defines the communication between the **SwimPhysio Mobile App** (Flutter) and the **SwimPhysio Watch App** (Garmin).
 
 ## 1. Connection Requirements
 - **Garmin App ID:** `f0e1d2c3-b4a5-9876-5432-10fedcba9876`
@@ -8,36 +8,57 @@ This protocol defines the real-time data exchange between the **SwimPhysio Mobil
 - **Bridge Library:** `watch_connectivity_garmin`
 
 ## 2. Phone -> Watch Commands
-The phone sends commands to control the watch's session state.
-
 | Command | Data Format | Description |
 | :--- | :--- | :--- |
-| `START` | `{"cmd": "START"}` | Triggers session recording on the watch. |
-| `STOP` | `{"cmd": "STOP"}` | Ends session and saves data to watch. |
-| `LAP` | `{"cmd": "LAP", "val": 1}` | Marks a manual lap. |
-| `PING` | `{"cmd": "PING", "ts": 12345}` | Request a latency check. |
+| `START` | `{"cmd": "START"}` | Triggers session recording. |
+| `STOP` | `{"cmd": "STOP"}` | Ends session and saves activity. |
+| `LAP` | `{"cmd": "LAP"}` | Marks a manual lap on the watch. |
+| `SYNC` | `{"cmd": "SYNC"}` | Requests burst-sync of buffered session data. |
 
 ## 3. Watch -> Phone Data
-The watch streams sensor data and event notifications every 1 second.
 
-### 3.1 Status Updates
-Sent continuously during the session.
+### 3.1 Status Updates (Real-time, 1Hz)
 ```json
 {
   "type": "status",
   "hr": 145,
+  "stk": 22,
+  "spd": 1.5,
+  "laps": 4,
+  "dur": 45000,
+  "dst": 200,
   "ts": 16035000,
-  "stk": 22
+  "acc": 1.2
 }
 ```
 
-### 3.2 Event Notifications
-Sent when a local event occurs on the watch (e.g., auto-lap).
+### 3.2 Burst Sync Data (Post-Session)
+Sent in chunks to support sessions up to 33 minutes (2000 samples).
+
+#### History Chunk
 ```json
 {
-  "type": "event",
-  "event": "LAP_COMPLETED",
-  "lap": 4,
-  "duration": 45000
+  "type": "history_chunk",
+  "index": 0,
+  "total": 1800,
+  "data": [
+    [hr, stk, spd, laps, dur, dst, ts, acc],
+    ...
+  ]
 }
 ```
+*Note: Using Array format `[ ... ]` for memory efficiency on the watch.*
+
+#### Sync Done
+```json
+{
+  "type": "sync_done",
+  "count": 1800
+}
+```
+
+## 4. Sampling & Sensors
+- **Standard Metrics:** 1 Hz (Buffered for Sync).
+- **IMU Raw Data (6-DOF):** 25 Hz (Logged to FIT file).
+    - Includes: Accelerometer (3-axis), Gyroscope (3-axis).
+    - Note: Forerunner 165 does **not** have a Magnetometer.
