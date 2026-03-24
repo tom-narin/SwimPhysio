@@ -10,23 +10,30 @@ The Garmin watch app acts as the primary sensor hub and recording interface.
 *   **Bidirectional Communication:**
     *   **Remote Control:** Receives and executes `START`, `STOP`, and `LAP` commands from the mobile app.
     *   **Data Streaming:** Streams real-time data when connected.
-    *   **Burst Sync:** Buffers up to 5 minutes of session data (1Hz) when Bluetooth is lost (underwater) and transmits it via the `SYNC` command once connection is restored.
-*   **Raw IMU Logging:** Records high-frequency (25Hz) Accelerometer and Gyroscope data directly to the watch's internal FIT file for detailed physio analysis.
+    *   **Burst Sync:** Buffers up to 33 minutes (2000 samples) of session data (1Hz) when Bluetooth is lost (underwater) and transmits it via the `SYNC` command once connection is restored.
+*   **Cloud Sync:** Automatically triggers a `makeWebRequest` to the backend upon session completion to ensure data persistence even if the mobile app is not active.
+*   **Raw IMU Logging:** Records high-frequency (25Hz) Accelerometer and Gyroscope data directly to the watch's internal FIT file and buffers it for the mobile app sync.
 *   **On-Device UI:** Displays live metrics: recording status, speed, distance, heart rate, lap count, stroke count, and session duration.
 *   **Haptic Feedback:** Provides vibration alerts when commands are received from the phone.
 *   **Session Management:** Automatically saves the recorded activity to the watch's history upon completion.
 
 ## 2. Android App Features
-The Android app (built with Flutter) serves as the control center and data logger.
+The Android app (built with Flutter) serves as the control center, coach's stopwatch, and data verification tool.
 
 *   **Garmin Connectivity:** Establishes a low-latency link using the `watch_connectivity_garmin` protocol.
+*   **Coach's Ground Truth Timer:** 
+    *   Independent stopwatch for the coach to record "official" session and lap times.
+    *   Manual `COACH LAP` trigger to record split times directly on the phone.
+*   **Pool Configuration:** User-adjustable pool length (e.g., 25m, 50m) to ensure accurate speed and distance calculations.
 *   **Remote Control Dashboard:** Interface to remotely trigger `START`, `STOP`, and `LAP` events on the watch.
 *   **Real-time Data Visualization:** High-visibility dashboard for live metrics:
     *   Large real-time heart rate (BPM) display.
     *   Swim metrics: Speed (m/s), Lap Count, Stroke Count, and Elapsed Time.
-*   **Connection Status Tracking:** Visual sync indicator showing connection health and latency since the last data packet.
+*   **Data Synchronization & Verification:**
+    *   **Burst Sync:** Downloads high-resolution 1Hz data from the watch after the session.
+    *   **Automatic Verification:** Compares coach-recorded lap times and total time against Garmin's recorded data to identify discrepancies.
+    *   **Calculated Metrics:** Computes average speed per lap and stroke efficiency using both coach and watch data.
 *   **Data Logging & Export:**
-    *   Continuous logging of sensor data with timestamps and communication delay measurements.
+    *   Continuous logging of sensor data, coach timestamps, and communication delay measurements.
     *   **CSV Export:** Saves session data to `.csv` files for detailed offline analysis and physio review.
-*   **Permission Management:** Handles necessary Bluetooth and Location permissions for seamless Garmin pairing.
-*   **Modern UI:** Dark-themed Material 3 interface optimized for visibility.
+*   **Modern UI:** Dark-themed Material 3 interface optimized for outdoor and poolside visibility.

@@ -69,8 +69,9 @@ class SwimPhysioView extends WatchUi.View {
         dc.drawText(w / 2 - 55, labY, Graphics.FONT_XTINY, "BPM", Graphics.TEXT_JUSTIFY_CENTER);
 
         // --- 4. LAPS (Bottom Right) ---
+        var laps = (actInfo != null && actInfo has :elapsedLaps && actInfo.elapsedLaps != null) ? actInfo.elapsedLaps : app.manualLaps;
         dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2 + 55, valY, valFont, app.manualLaps.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(w / 2 + 55, valY, valFont, laps.toString(), Graphics.TEXT_JUSTIFY_CENTER);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2 + 55, labY, Graphics.FONT_XTINY, "LAPS", Graphics.TEXT_JUSTIFY_CENTER);
         
@@ -95,12 +96,20 @@ class SwimPhysioView extends WatchUi.View {
 
         var hr = (info != null && info.heartRate != null) ? info.heartRate : 0;
         var dur = (actInfo != null && actInfo.timerTime != null) ? actInfo.timerTime : 0;
+        var laps = (actInfo != null && actInfo has :elapsedLaps && actInfo.elapsedLaps != null) ? actInfo.elapsedLaps : app.manualLaps;
+        var strokes = (actInfo != null && actInfo has :strokes && actInfo.strokes != null) ? actInfo.strokes : app.algoStrokes;
 
-        // Simplified transmission
+        // Add to buffer for underwater resilience
+        app.addToBuffer(hr, laps, dur, strokes);
+
+        // Simplified real-time transmission
         Communications.transmit({
             "type" => "status",
             "ver" => version,
-            "hr" => hr, "laps" => app.manualLaps, "dur" => dur
+            "hr" => hr, 
+            "laps" => laps,
+            "dur" => dur,
+            "stk" => strokes
         }, null, app.commsListener);
         
         WatchUi.requestUpdate();

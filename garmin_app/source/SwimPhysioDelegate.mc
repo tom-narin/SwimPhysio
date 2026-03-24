@@ -1,0 +1,43 @@
+import Toybox.WatchUi;
+import Toybox.System;
+import Toybox.Application;
+
+class SwimPhysioDelegate extends WatchUi.BehaviorDelegate {
+    var app;
+
+    function initialize() {
+        BehaviorDelegate.initialize();
+        app = Application.getApp();
+    }
+
+    // Start/Stop Toggle on Select Button
+    function onSelect() {
+        if (app.session == null) {
+            app.startCountdown();
+        } else {
+            app.stopRecording();
+        }
+        return true;
+    }
+
+    // Lap on Back Button (Standard Garmin Behavior)
+    function onBack() {
+        if (app.session != null && app.session.isRecording()) {
+            app.session.addLap();
+            app.vibrate(50, 100);
+            return true;
+        }
+        return false;
+    }
+
+    // Page Switching
+    function onNextPage() {
+        app.nextView();
+        return true;
+    }
+
+    function onPreviousPage() {
+        app.previousView();
+        return true;
+    }
+}
