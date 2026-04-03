@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:watch_connectivity_garmin/watch_connectivity_garmin.dart';
+import 'services/swim_ble_manager.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -31,20 +31,25 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  final _garmin = WatchConnectivityGarmin();
-  final String appId = "f0e1d2c3-b4a5-9876-5432-10fedcba9876";
-  final String appVersion = "V0.06";
+  final _bleManager = SwimBleManager();
+  final String appVersion = "V1.01 (BLE)";
   
   // Watch Data
   int _hr = 0;
+  int _pingCount = 0;
   int _watchDurationMs = 0;
   double _calculatedSpeed = 0.0;
   int _laps = 0;
+  int _watchDistance = 0;
   String _watchVer = "Unknown";
   bool _isConnected = false;
   DateTime? _lastSyncTime;
   List<String> _csvLog = ["Timestamp,Source,HR,Laps,Speed,Duration,Coach_Time"];
   
+  bool _pluginSupported = false;
+  bool _pluginPaired = false;
+  bool _pluginReachable = false;
+
   // IMU Data
   List<double> _imuMag = [];
   List<FlSpot> _imuSpots = [];
@@ -55,8 +60,11 @@ class _DashboardPageState extends State<DashboardPage> {
   // Coach Ground Truth
   final Stopwatch _coachStopwatch = Stopwatch();
   final List<int> _coachLaps = [];
+  int _coachLapCount = 0;
+  double _coachDistance = 0.0;
   final List<Map<String, dynamic>> _watchLaps = [];
   int _lastLapTime = 0;
+  int _lastWatchLapTime = 0;
   Timer? _uiTimer;
   double poolLength = 25.0; 
 
@@ -83,8 +91,13 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Future<void> _requestPermissions() async {
-    await [Permission.bluetoothScan, Permission.bluetoothConnect, Permission.location].request();
-    _initGarmin();
+    await [
+      Permission.bluetoothScan,
+      Permission.bluetoothConnect,
+      Permission.bluetoothAdvertise,
+      Permission.location
+    ].request();
+    _initBle();
   }
 
   void _logComm(String msg) {
@@ -95,112 +108,175 @@ class _DashboardPageState extends State<DashboardPage> {
     });
   }
 
-  Future<void> _initGarmin() async {
-    try {
-      await _garmin.initialize(GarminInitializationOptions(
-        applicationId: appId,
-        urlScheme: 'swimphysio',
-      ));
-      
-      _logComm("Garmin Initialized");
+  void _sendPing() {
+    _pingCount++;
+    _logComm("SEND: PING #$_pingCount");
+    try { 
+      _bleManager.sendCommand("PING:$_pingCount"); 
+    } catch (e) { 
+      _logComm("SEND ERR: $e"); 
+    }
+  }
 
-      _garmin.messageStream.listen((msg) {
+  Future<void> _initBle() async {
+    try {
+      await _bleManager.initialize();
+      await _bleManager.startAdvertising();
+      
+      _logComm("BLE Peripheral Started");
+      _refreshDiagnostics();
+
+      // Listen for commands/status from watch
+      _bleManager.rxStream.listen((msgString) {
+        _logComm("RAW RX: '$msgString'");
         final now = DateTime.now();
         setState(() {
           _isConnected = true;
           _lastSyncTime = now;
           
-          if (msg is String) {
-            _logComm("RAW: $msg");
-            return;
-          }
+            if (msgString.startsWith("ST:") || msgString.startsWith("H:")) { 
+              final parts = msgString.split(":");
+              // ST:06:hr:laps:dur:dist  (offset = 1)
+              // H:tick:hr:laps:dur:dist (offset = 1 for H, but shifted by +1 for tick)
+              final isH = msgString.startsWith("H:");
+              final offset = isH ? 1 : 1; // For ST:06, offset 1 is correct. For H:, parts[1] is tick, so fields start at 2.
+              
+              final fieldsOffset = isH ? 2 : 1 + offset; 
+              
+              if (parts.length >= (4 + (isH ? 1 : offset))) {
+                if (!isH && offset == 1) { _watchVer = parts[1]; }
+                
+                final newHr = _toInt(parts[fieldsOffset]);
+                if (newHr > 0) { _hr = newHr; }
+                
+                final newLaps = _toInt(parts[fieldsOffset + 1]);
+                _watchDurationMs = _toInt(parts[fieldsOffset + 2]) * 1000;
+                
+                if (parts.length >= (fieldsOffset + 4)) {
+                  _watchDistance = _toInt(parts[fieldsOffset + 3]);
+                }
+                
+                _logComm("TELEMETRY: HR($_hr) L($newLaps) T(${_formatTime(_watchDurationMs)})");
+              
+              // Detect NEW Watch Lap
+              if (newLaps > _laps) {
+                 final lapDur = _watchDurationMs - _lastWatchLapTime;
+                 _watchLaps.add({
+                    'num': newLaps,
+                    'dur': lapDur,
+                 });
+                 _lastWatchLapTime = _watchDurationMs;
+                 _logComm("REC: WATCH LAP $newLaps (${_formatTime(lapDur)})");
+              }
+              _laps = newLaps;
 
-          final type = msg['type'];
-          _logComm("REC: $type");
+              if (_coachStopwatch.isRunning && _coachStopwatch.elapsed.inSeconds > 0) {
+                _calculatedSpeed = (_laps * poolLength) / _coachStopwatch.elapsed.inSeconds;
+              }
 
-          if (type == 'status') {
-            _watchVer = msg['ver'] ?? "Old";
-            _hr = _toInt(msg['hr']);
-            _laps = _toInt(msg['laps']);
-            _watchDurationMs = _toInt(msg['dur']);
-            
-            if (_coachStopwatch.isRunning && _coachStopwatch.elapsed.inSeconds > 0) {
-              _calculatedSpeed = (_laps * poolLength) / _coachStopwatch.elapsed.inSeconds;
+              _csvLog.add("${now.toIso8601String()},LIVE,$_hr,$_laps,${_calculatedSpeed.toStringAsFixed(2)},$_watchDurationMs,${_coachStopwatch.elapsedMilliseconds}");
+
+              _hrX += 1;
+              _hrSpots.add(FlSpot(_hrX, _hr.toDouble()));
+              if (_hrSpots.length > 100) _hrSpots.removeAt(0);
             }
-
-            _csvLog.add("${now.toIso8601String()},LIVE,$_hr,$_laps,${_calculatedSpeed.toStringAsFixed(2)},$_watchDurationMs,${_coachStopwatch.elapsedMilliseconds}");
-
-            _hrX += 1;
-            _hrSpots.add(FlSpot(_hrX, _hr.toDouble()));
-            if (_hrSpots.length > 100) _hrSpots.removeAt(0);
-
-          } else if (type == 'imu_chunk') {
-            final List x = msg['x'];
-            final List y = msg['y'];
-            final List z = msg['z'];
-            for (int i = 0; i < x.length; i++) {
-              final mag = math.sqrt(x[i]*x[i] + y[i]*y[i] + z[i]*z[i]);
-              _imuMag.add(mag);
-              _imuSpots.add(FlSpot(_imuSpots.length.toDouble(), mag));
-            }
-            if (_imuSpots.length > 500) _imuSpots.removeRange(0, _imuSpots.length - 500);
-            _logComm("IMU: Received ${x.length} samples");
-
-          } else if (type == 'history_chunk') {
-            _logComm("HIST: Received data chunk");
-
-          } else if (type == 'sync_event') {
-             final event = msg['event'];
+          } else if (msgString.startsWith("EV:")) { 
+             final event = msgString.substring(3);
              _logComm("EVENT: $event");
              if (event == 'STARTED') {
+                _reliableTimer?.cancel();
                 _coachStopwatch.reset();
                 _coachStopwatch.start();
                 _coachLaps.clear();
-                _lastLapTime = 0;
-                _imuMag.clear();
-                _imuSpots.clear();
+                _logComm("WATCH CONFIRMED START!");
              } else if (event == 'STOPPED') {
+                _reliableTimer?.cancel();
                 _coachStopwatch.stop();
              }
+          } else {
+             _logComm("RAW: $msgString");
           }
         });
       }, onError: (e) {
-        _logComm("ERR: $e");
+        _logComm("RX ERR: $e");
       });
+
+      // Listen for watch subscription (CMD link)
+      _bleManager.subscriptionStream.listen((isSubscribed) {
+        setState(() {
+          _watchVer = isSubscribed ? "CMD: OK" : "CMD: Wait";
+        });
+        _logComm(isSubscribed ? "WATCH SUBSCRIBED TO COMMANDS" : "WATCH UNSUBSCRIBED");
+      });
+
     } catch (e) {
-      _logComm("INIT ERR: $e");
+      _logComm("BLE INIT ERR: $e");
+    }
+  }
+
+  Future<void> _refreshDiagnostics() async {
+    _logComm("DEEP RESET: Restarting BLE Peripheral...");
+    try {
+      await _bleManager.startAdvertising();
+      setState(() {
+        _pluginSupported = true;
+        _pluginPaired = true;
+        _pluginReachable = true;
+        _watchVer = "Reset OK";
+      });
+      _logComm("BLE Peripheral RESTARTED (Name: SwimPhysio)");
+    } catch (e) {
+      _logComm("RESET ERR: $e");
     }
   }
 
   int _toInt(dynamic v) => v is int ? v : (v is double ? v.toInt() : (int.tryParse(v.toString()) ?? 0));
 
+
+
   void _sendCommand(String cmd) {
     _logComm("SEND: $cmd");
-    try { _garmin.sendMessage({"cmd": cmd}); } catch (e) { _logComm("SEND ERR: $e"); }
+    try { _bleManager.sendCommand(cmd); } catch (e) { _logComm("SEND ERR: $e"); }
   }
 
   void _coachLap() {
     if (!_coachStopwatch.isRunning) return;
     final now = _coachStopwatch.elapsedMilliseconds;
     setState(() {
+      _coachLapCount++;
+      _coachDistance += poolLength;
       _coachLaps.add(now - _lastLapTime);
       _lastLapTime = now;
     });
     _sendCommand("LAP");
   }
 
+  Timer? _reliableTimer;
   void _startSync() {
-    setState(() => _countdown = 3);
-    _sendCommand("START");
+    _coachStopwatch.stop(); 
+    _coachStopwatch.reset();
+    
+    // Broadcast countdown duration to watch immediately
+    _logComm("SYNC START (5s Countdown)");
+    _sendCommand("START:5"); 
+    
+    // Start local countdown
+    setState(() => _countdown = 5);
     _countdownTimer?.cancel();
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (t) {
-      setState(() {
-        if (_countdown > 1) _countdown--;
-        else {
-          _countdown = 0;
-          _countdownTimer?.cancel();
-        }
-      });
+      if (_countdown > 1) {
+        setState(() => _countdown--);
+      } else {
+        setState(() => _countdown = 0);
+        _countdownTimer?.cancel();
+        
+        // Final "Go" signal to watch (belt and suspenders)
+        _sendCommand("START:0"); 
+        
+        // Start coach's ground truth timer
+        _coachStopwatch.start();
+        _logComm("WORKOUT STARTED!");
+      }
     });
   }
 
@@ -208,6 +284,8 @@ class _DashboardPageState extends State<DashboardPage> {
     setState(() {
       _coachStopwatch.reset();
       _coachLaps.clear();
+      _coachLapCount = 0;
+      _coachDistance = 0.0;
       _lastLapTime = 0;
       _hrSpots = [];
       _imuSpots = [];
@@ -216,6 +294,8 @@ class _DashboardPageState extends State<DashboardPage> {
       _laps = 0;
       _calculatedSpeed = 0.0;
       _watchDurationMs = 0;
+      _lastWatchLapTime = 0;
+      _watchLaps.clear();
       _csvLog = ["Timestamp,Source,HR,Laps,Speed,Duration,Coach_Time"];
       _commLog.clear();
     });
@@ -233,7 +313,13 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("SwimPhysio $appVersion"),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text("SwimPhysio Pro", style: TextStyle(fontWeight: FontWeight.bold)),
+            Text("Build: $appVersion | Watch: $_watchVer", style: const TextStyle(fontSize: 10, color: Colors.blueAccent)),
+          ],
+        ),
         actions: [
           IconButton(icon: const Icon(Icons.settings), onPressed: _showPoolSettings),
           IconButton(icon: const Icon(Icons.refresh), onPressed: _resetAll),
@@ -254,15 +340,17 @@ class _DashboardPageState extends State<DashboardPage> {
                 const SizedBox(height: 10),
                 _buildMainDisplay(),
                 const SizedBox(height: 20),
+                _buildControls(),
+                const SizedBox(height: 10),
+                _buildCommDebug(),
+                const SizedBox(height: 20),
+                const Divider(color: Colors.white10),
+                const SizedBox(height: 10),
                 _buildChart("HEART RATE (BPM)", _hrSpots, Colors.red, 40, 200),
                 const SizedBox(height: 20),
                 _buildChart("IMU MAGNITUDE (mG)", _imuSpots, Colors.orange, 0, 4000),
                 const SizedBox(height: 10),
                 _buildVerificationSummary(),
-                const SizedBox(height: 20),
-                _buildCommDebug(),
-                const SizedBox(height: 20),
-                _buildControls(),
                 const SizedBox(height: 40),
               ],
             ),
@@ -287,10 +375,16 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildSyncStatus() {
     final diff = _lastSyncTime != null ? DateTime.now().difference(_lastSyncTime!).inSeconds : -1;
+    final diagText = "Service UUID: ${SwimBleManager.serviceUuid}\nSupported: $_pluginSupported | Paired: $_pluginPaired | Reachable: $_pluginReachable";
     return Container(
       width: double.infinity, padding: const EdgeInsets.all(8),
-      color: _isConnected ? Colors.blue.withOpacity(0.2) : Colors.red.withOpacity(0.2),
-      child: Text(_isConnected ? "CONNECTED (${diff}s ago) | Watch: $_watchVer" : "DISCONNECTED", textAlign: TextAlign.center, style: TextStyle(color: _isConnected ? Colors.blue : Colors.red, fontWeight: FontWeight.bold)),
+      color: _isConnected ? Colors.blue.withValues(alpha: 0.2) : Colors.red.withValues(alpha: 0.2),
+      child: Column(
+        children: [
+          Text(_isConnected ? "CONNECTED (${diff}s ago) | Watch: $_watchVer" : "DISCONNECTED", textAlign: TextAlign.center, style: TextStyle(color: _isConnected ? Colors.blue : Colors.red, fontWeight: FontWeight.bold)),
+          Text(diagText, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+        ],
+      )
     );
   }
 
@@ -303,17 +397,23 @@ class _DashboardPageState extends State<DashboardPage> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _stat("HEART RATE", "$_hr", "BPM", Colors.red),
-            _stat("CALC SPEED", _calculatedSpeed.toStringAsFixed(2), "m/s", Colors.green),
+            _stat("COACH LAP", "$_coachLapCount", "L", Colors.blueAccent),
+            _stat("COACH DIST", "${_coachDistance.toInt()}", "m", Colors.orangeAccent),
+            _stat("WATCH HR", "$_hr", "BPM", Colors.redAccent),
           ],
         ),
         const SizedBox(height: 10),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _stat("LAPS", "$_laps", "LEN", Colors.blue),
-            _stat("WATCH SYNC", _formatTime(_watchDurationMs), "TIMER", Colors.orange),
+            _stat("WATCH LAP", "$_laps", "L", Colors.blue),
+            _stat("WATCH DIST", "$_watchDistance", "m", Colors.orange),
+            _stat("WATCH TIME", _formatTime(_watchDurationMs), "T", Colors.grey),
           ],
+        ),
+        const SizedBox(height: 10),
+        Center(
+          child: _stat("CALC SPEED", _calculatedSpeed.toStringAsFixed(2), "m/s", Colors.green),
         ),
       ],
     );
@@ -411,12 +511,25 @@ class _DashboardPageState extends State<DashboardPage> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _btn("START", Colors.green, _startSync),
-              _btn("COACH LAP", Colors.orange, _coachLap),
-              _btn("STOP", Colors.red, () => _sendCommand("STOP")),
+              _btn("PING", Colors.blueGrey, _sendPing),
+              _btn("STOP", Colors.red, () {
+                  if (_coachStopwatch.isRunning) {
+                    _coachLap(); // Implicit final lap
+                  }
+                  setState(() => _coachStopwatch.stop());
+                  _sendCommand("STOP");
+               }),
             ],
           ),
-          const SizedBox(height: 20),
-          ElevatedButton.icon(icon: const Icon(Icons.sync), label: const Text("BURST SYNC ALL DATA"), onPressed: () => _sendCommand("SYNC"), style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50))),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _btn("COACH LAP", Colors.orange, _coachLap),
+              _btn("BURST SYNC", Colors.blue, () => _sendCommand("SYNC")),
+              _btn("SCAN", Colors.purple, _refreshDiagnostics),
+            ],
+          ),
         ],
       ),
     );

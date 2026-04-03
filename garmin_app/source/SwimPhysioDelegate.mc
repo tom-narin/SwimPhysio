@@ -15,7 +15,7 @@ class SwimPhysioDelegate extends WatchUi.BehaviorDelegate {
         if (app.session == null) {
             app.startCountdown();
         } else {
-            app.stopRecording();
+            app.stopRecording(0); // Pass 0 to indicate native un-overridden local stop
         }
         return true;
     }
@@ -38,6 +38,11 @@ class SwimPhysioDelegate extends WatchUi.BehaviorDelegate {
 
     function onPreviousPage() {
         app.previousView();
+        return true;
+    }
+
+    function onMenu() {
+        WatchUi.pushView(new SwimPhysioDebugView(), new SwimPhysioDebugDelegate(), WatchUi.SLIDE_LEFT);
         return true;
     }
 }

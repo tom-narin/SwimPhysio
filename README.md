@@ -7,12 +7,13 @@ The Garmin watch app acts as the primary sensor hub and recording interface.
 
 *   **Real-time Sensor Monitoring:** Tracks heart rate (BPM), swimming strokes, speed, distance, and lap count.
 *   **Activity Recording:** Native integration with Garmin's `ActivityRecording` for `SPORT_SWIMMING`.
-*   **Bidirectional Communication:**
-    *   **Remote Control:** Receives and executes `START`, `STOP`, and `LAP` commands from the mobile app.
-    *   **Data Streaming:** Streams real-time data when connected.
-    *   **Burst Sync:** Buffers up to 33 minutes (2000 samples) of session data (1Hz) when Bluetooth is lost (underwater) and transmits it via the `SYNC` command once connection is restored.
-*   **Cloud Sync:** Automatically triggers a `makeWebRequest` to the backend upon session completion to ensure data persistence even if the mobile app is not active.
-*   **Raw IMU Logging:** Records high-frequency (25Hz) Accelerometer and Gyroscope data directly to the watch's internal FIT file and buffers it for the mobile app sync.
+*   **High-Stability Communication:**
+    *   **Serial FIFO Queue:** Enforces strict sequential processing of BLE requests to prevent hardware-level GATT collisions and `PollReadErr`.
+    *   **MTU Priority Compression:** Uses a compact `H:` telemetry format to stay strictly under the Garmin 20-byte limit, ensuring reliable Heartrate delivery even during long sessions.
+    *   **Post-Session Persistence:** Snapshots final workout metrics upon 'Stop' and continues broadcasting them to prevents the mobile UI from resetting.
+*   **Remote Control:** Receives and executes `START`, `STOP`, and `LAP` commands via a 2Hz Reverse Polling architecture.
+*   **Cloud Sync:** Automatically triggers a `makeWebRequest` to the backend upon session completion.
+*   **Raw IMU Logging:** Records high-frequency (25Hz) Accelerometer and Gyroscope data directly to the watch's internal FIT file.
 *   **On-Device UI:** Displays live metrics: recording status, speed, distance, heart rate, lap count, stroke count, and session duration.
 *   **Haptic Feedback:** Provides vibration alerts when commands are received from the phone.
 *   **Session Management:** Automatically saves the recorded activity to the watch's history upon completion.

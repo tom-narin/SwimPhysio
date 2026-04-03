@@ -54,26 +54,41 @@ class SwimPhysioIMUView extends WatchUi.View {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         if (sensorInfo != null && sensorInfo.accel != null) {
-            var acc = sensorInfo.accel as Array<Number>;
-            dc.drawText(10, y, xtiny, "ACCEL (X,Y,Z):", Graphics.TEXT_JUSTIFY_LEFT);
+            var acc = sensorInfo.accel;
+            dc.drawText(40, y, xtiny, "ACCEL (X,Y,Z):", Graphics.TEXT_JUSTIFY_LEFT);
             y += step;
-            dc.drawText(10, y, xtiny, acc[0].toString() + ", " + acc[1].toString() + ", " + acc[2].toString(), Graphics.TEXT_JUSTIFY_LEFT);
+            dc.drawText(40, y, xtiny, acc[0].toString() + ", " + acc[1].toString() + ", " + acc[2].toString(), Graphics.TEXT_JUSTIFY_LEFT);
             y += step + 10;
         } else {
             dc.drawText(w/2, y, xtiny, "Accel: N/A", Graphics.TEXT_JUSTIFY_CENTER);
             y += step + 10;
         }
 
-        if (sensorInfo has :gyro && sensorInfo.gyro != null) {
-            var gyro = sensorInfo.gyro as Array<Number>;
-            dc.drawText(10, y, xtiny, "GYRO (X,Y,Z):", Graphics.TEXT_JUSTIFY_LEFT);
+        var gyro = null;
+        if (sensorInfo != null && sensorInfo has :gyro) {
+            gyro = sensorInfo.gyro;
+        }
+        
+        if (gyro == null && app.lastGyro != null) {
+            var g = app.lastGyro as Array;
+            if (g[0] != 0 || g[1] != 0 || g[2] != 0) {
+                gyro = g;
+            }
+        }
+
+        if (gyro != null) {
+            var g = gyro as Array;
+            dc.drawText(40, y, xtiny, "GYRO (X,Y,Z):", Graphics.TEXT_JUSTIFY_LEFT);
             y += step;
-            dc.drawText(10, y, xtiny, gyro[0].toString() + ", " + gyro[1].toString() + ", " + gyro[2].toString(), Graphics.TEXT_JUSTIFY_LEFT);
+            dc.drawText(40, y, xtiny, g[0].toString() + ", " + g[1].toString() + ", " + g[2].toString(), Graphics.TEXT_JUSTIFY_LEFT);
         } else {
             dc.drawText(w/2, y, xtiny, "Gyro: N/A", Graphics.TEXT_JUSTIFY_CENTER);
         }
 
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w/2, h - 30, xtiny, "Live: " + System.getTimer() + "ms", Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(w/2, h - 50, xtiny, "Live: " + System.getTimer() + "ms", Graphics.TEXT_JUSTIFY_CENTER);
     }
 }
+
+
+
