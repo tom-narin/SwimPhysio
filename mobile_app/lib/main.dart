@@ -32,7 +32,7 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   final _bleManager = SwimBleManager();
-  final String appVersion = "V1.01 (BLE)";
+  final String appVersion = "V1.02 (BLE)";
   
   // Watch Data
   int _hr = 0;
@@ -127,7 +127,6 @@ class _DashboardPageState extends State<DashboardPage> {
       _logComm("BLE Peripheral Started");
       _refreshDiagnostics();
 
-      // Listen for commands/status from watch
       _bleManager.rxStream.listen((msgString) {
         _logComm("RAW RX: '$msgString'");
         final now = DateTime.now();
@@ -135,69 +134,85 @@ class _DashboardPageState extends State<DashboardPage> {
           _isConnected = true;
           _lastSyncTime = now;
           
-          if (msgString.startsWith("ST:") || msgString.startsWith("H:")) { 
+          if (msgString.startsWith("H:")) { 
             final parts = msgString.split(":");
-            final isH = msgString.startsWith("H:");
-            
-            if (isH && parts.length >= 5) {
+            if (parts.length >= 5) {
               final state = parts[1];
               final newHr = _toInt(parts[2]);
               if (newHr > 0) { _hr = newHr; }
               _laps = _toInt(parts[3]);
-              _watchDurationMs = _toInt(parts[4]) * 1000;
+              _watchDurationMs = _toInt(parts[4]);
               _watchDistance = (_laps * poolLength).toInt();
               
               _watchVer = state == "R" ? "Recording" : (state == "D" ? "Done" : "Idle");
               
+              if (state == "R") {
+                // Plot live HR during recording
+                _hrX += 1;
+                _hrSpots.add(FlSpot(_hrX, _hr.toDouble()));
+                if (_hrSpots.length > 100) _hrSpots.removeAt(0);
+
+                if (_laps > _lastLaps) {
+                   final lapDur = _watchDurationMs - _lastWatchLapTime;
+                   _watchLaps.add({
+                      'num': _laps,
+                      'dur': lapDur,
+                   });
+                   _lastWatchLapTime = _watchDurationMs;
+                   _logComm("REC: WATCH LAP $_laps (${_formatTime(lapDur)})");
+                }
+                _lastLaps = _laps;
+
+                if (_coachStopwatch.isRunning && _coachStopwatch.elapsed.inSeconds > 0) {
+                  _calculatedSpeed = (_laps * poolLength) / _coachStopwatch.elapsed.inSeconds;
+                }
+
+                _csvLog.add("${now.toIso8601String()},LIVE,$_hr,$_laps,${_calculatedSpeed.toStringAsFixed(2)},$_watchDurationMs,${_coachStopwatch.elapsedMilliseconds}");
+              }
+
               if (state == "D" && _coachStopwatch.isRunning) {
                 _coachStopwatch.stop();
                 _logComm("WATCH FINISHED - AUTO STOP");
               }
             } 
-            else if (!isH && parts.length >= 5) {
-              _watchVer = parts[1];
-              final newHr = _toInt(parts[2]);
-              if (newHr > 0) { _hr = newHr; }
-              _laps = _toInt(parts[3]);
-              _watchDurationMs = _toInt(parts[4]) * 1000;
-              _watchDistance = (_laps * poolLength).toInt();
-            }
-
-            _logComm("TELEMETRY: HR($_hr) L($_laps) T(${_formatTime(_watchDurationMs)})");
-            
-            if (_laps > _lastLaps) {
-               final lapDur = _watchDurationMs - _lastWatchLapTime;
-               _watchLaps.add({
-                  'num': _laps,
-                  'dur': lapDur,
-               });
-               _lastWatchLapTime = _watchDurationMs;
-               _logComm("REC: WATCH LAP $_laps (${_formatTime(lapDur)})");
-            }
-            _lastLaps = _laps;
-
-            if (_coachStopwatch.isRunning && _coachStopwatch.elapsed.inSeconds > 0) {
-              _calculatedSpeed = (_laps * poolLength) / _coachStopwatch.elapsed.inSeconds;
-            }
-
-            _csvLog.add("${now.toIso8601String()},LIVE,$_hr,$_laps,${_calculatedSpeed.toStringAsFixed(2)},$_watchDurationMs,${_coachStopwatch.elapsedMilliseconds}");
-
-            _hrX += 1;
-            _hrSpots.add(FlSpot(_hrX, _hr.toDouble()));
-            if (_hrSpots.length > 100) _hrSpots.removeAt(0);
+          } else if (msgString.startsWith("PR:")) {
+             // Response from watch: PR:SEQ:SYSTEM_MS
+             final parts = msgString.split(":");
+             if (parts.length >= 3) {
+                final seq = parts[1];
+                final watchMs = _toInt(parts[2]);
+                _logComm("PING RESPONSE: #$seq WatchTime($watchMs ms)");
+             }
           } else if (msgString.startsWith("S:")) {
-             // Burst Sync Data: S:hr:laps:dur:stk
+             // Burst Sync Metrics: S:hr:laps:dur:stk
              final parts = msgString.split(":");
              if (parts.length >= 5) {
                 final hr = _toInt(parts[1]);
                 final laps = _toInt(parts[2]);
-                final dur = _toInt(parts[3]) * 1000;
+                final dur = _toInt(parts[3]);
                 final stk = _toInt(parts[4]);
-                _logComm("SYNC DATA: HR($hr) L($laps) T(${_formatTime(dur)}) S($stk)");
+                _logComm("SYNC METRICS: HR($hr) L($laps) T(${_formatTime(dur)}) S($stk)");
                 
-                // Log to CSV as historical data
                 final ts = DateTime.now().toIso8601String();
-                _csvLog.add("$ts,SYNC,$hr,$laps,0.00,$dur,0");
+                _csvLog.add("$ts,SYNC_METRIC,$hr,$laps,0.00,$dur,0");
+             }
+          } else if (msgString.startsWith("A:")) {
+             // Raw IMU Data: A:ax:ay:az
+             final parts = msgString.split(":");
+             if (parts.length >= 4) {
+                final ax = double.tryParse(parts[1]) ?? 0.0;
+                final ay = double.tryParse(parts[2]) ?? 0.0;
+                final az = double.tryParse(parts[3]) ?? 0.0;
+                final mag = math.sqrt(ax*ax + ay*ay + az*az);
+                
+                _imuMag.add(mag);
+                if (_imuMag.length > 200) _imuMag.removeAt(0);
+                
+                _imuSpots.add(FlSpot(_imuSpots.length.toDouble(), mag)); 
+                if (_imuSpots.length > 100) _imuSpots.removeAt(0);
+                
+                final ts = DateTime.now().toIso8601String();
+                _csvLog.add("$ts,ACC,$ax,$ay,$az,0,0");
              }
           } else if (msgString.startsWith("EV:")) { 
              final event = msgString.substring(3);
@@ -213,8 +228,6 @@ class _DashboardPageState extends State<DashboardPage> {
                 _logComm("BURST SYNC COMPLETE!");
                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Burst Sync Complete!")));
              }
-          } else {
-             _logComm("RAW: $msgString");
           }
         });
       }, onError: (e) {
@@ -271,7 +284,6 @@ class _DashboardPageState extends State<DashboardPage> {
   void _startSync() {
     _coachStopwatch.stop(); 
     _coachStopwatch.reset();
-    
     _logComm("SYNC START (5s Countdown)");
     _sendCommand("START:5"); 
     
