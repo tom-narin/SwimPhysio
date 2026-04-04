@@ -13,7 +13,7 @@ class SwimPhysioDelegate extends WatchUi.BehaviorDelegate {
     // Start/Stop Toggle on Select Button
     function onSelect() {
         if (app.session == null) {
-            app.startCountdown();
+            app.startCountdown(5);
         } else {
             app.stopRecording(0); // Pass 0 to indicate native un-overridden local stop
         }

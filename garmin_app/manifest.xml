@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="1">
-    <iq:application id="f0e1d2c3-b4a5-9876-5432-10fedcba9876" type="watch-app" name="@Strings.AppName" launcherIcon="@Drawables.LauncherIcon" entry="SwimPhysioApp">
+    <iq:application id="b4532aff-e39a-217b-649d-ca658bc23106" type="watch-app" name="@Strings.AppName" launcherIcon="@Drawables.LauncherIcon" entry="SwimPhysioApp" version="0.0.14">
         <iq:products>
             <iq:product id="fr165"/>
             <iq:product id="fr165m"/>
@@ -8,6 +8,7 @@
             <iq:product id="fr965"/>
         </iq:products>
         <iq:permissions>
+            <iq:uses-permission id="BluetoothLowEnergy"/>
             <iq:uses-permission id="Communications"/>
             <iq:uses-permission id="Fit"/>
             <iq:uses-permission id="Positioning"/>

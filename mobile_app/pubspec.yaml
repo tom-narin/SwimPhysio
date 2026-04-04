@@ -1,20 +1,20 @@
-﻿name: swim_physio_mobile
+name: swim_physio_mobile
 description: SwimPhysio Protocol & Burst Sync Tester
 version: 0.0.2+1
 environment:
   sdk: ">=3.0.0 <4.0.0"
 dependencies:
-  permission_handler: ^11.3.1
+  permission_handler: ^12.0.1
   flutter:
     sdk: flutter
-  watch_connectivity_garmin: ^0.1.12
   provider: ^6.1.1
   path_provider: ^2.1.1
   fl_chart: ^0.66.0
   intl: ^0.19.0
+  ble_peripheral: ^2.4.0
 dev_dependencies:
-  permission_handler: ^11.3.1
   flutter_test:
     sdk: flutter
+  flutter_lints: ^3.0.0
 flutter:
   uses-material-design: true

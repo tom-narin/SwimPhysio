@@ -11,7 +11,7 @@ import Toybox.Time;
 class SwimPhysioView extends WatchUi.View {
     var timer;
     var lastHr = 0;
-    var version = "V0.05";
+    var version = "V0.14";
     
     
     function initialize() {
@@ -117,8 +117,12 @@ class SwimPhysioView extends WatchUi.View {
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
             dc.clear();
             dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
-            // Use the massive "Thai Hot" number font for maximum coach visibility
-            var countFont = Graphics.FONT_NUMBER_THAI_HOT;
+            
+            var countFont = Graphics.FONT_NUMBER_HOT;
+            if (Graphics has :FONT_NUMBER_THAI_HOT) {
+                countFont = Graphics.FONT_NUMBER_THAI_HOT;
+            }
+            
             var fontH = dc.getFontHeight(countFont);
             dc.drawText(w / 2, (h - fontH) / 2, countFont, app.countdownValue.toString(), Graphics.TEXT_JUSTIFY_CENTER);
         }

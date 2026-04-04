@@ -40,6 +40,7 @@ class _DashboardPageState extends State<DashboardPage> {
   int _watchDurationMs = 0;
   double _calculatedSpeed = 0.0;
   int _laps = 0;
+  int _lastLaps = 0;
   int _watchDistance = 0;
   String _watchVer = "Unknown";
   bool _isConnected = false;
@@ -134,64 +135,83 @@ class _DashboardPageState extends State<DashboardPage> {
           _isConnected = true;
           _lastSyncTime = now;
           
-            if (msgString.startsWith("ST:") || msgString.startsWith("H:")) { 
-              final parts = msgString.split(":");
-              // ST:06:hr:laps:dur:dist  (offset = 1)
-              // H:tick:hr:laps:dur:dist (offset = 1 for H, but shifted by +1 for tick)
-              final isH = msgString.startsWith("H:");
-              final offset = isH ? 1 : 1; // For ST:06, offset 1 is correct. For H:, parts[1] is tick, so fields start at 2.
+          if (msgString.startsWith("ST:") || msgString.startsWith("H:")) { 
+            final parts = msgString.split(":");
+            final isH = msgString.startsWith("H:");
+            
+            if (isH && parts.length >= 5) {
+              final state = parts[1];
+              final newHr = _toInt(parts[2]);
+              if (newHr > 0) { _hr = newHr; }
+              _laps = _toInt(parts[3]);
+              _watchDurationMs = _toInt(parts[4]) * 1000;
+              _watchDistance = (_laps * poolLength).toInt();
               
-              final fieldsOffset = isH ? 2 : 1 + offset; 
+              _watchVer = state == "R" ? "Recording" : (state == "D" ? "Done" : "Idle");
               
-              if (parts.length >= (4 + (isH ? 1 : offset))) {
-                if (!isH && offset == 1) { _watchVer = parts[1]; }
-                
-                final newHr = _toInt(parts[fieldsOffset]);
-                if (newHr > 0) { _hr = newHr; }
-                
-                final newLaps = _toInt(parts[fieldsOffset + 1]);
-                _watchDurationMs = _toInt(parts[fieldsOffset + 2]) * 1000;
-                
-                if (parts.length >= (fieldsOffset + 4)) {
-                  _watchDistance = _toInt(parts[fieldsOffset + 3]);
-                }
-                
-                _logComm("TELEMETRY: HR($_hr) L($newLaps) T(${_formatTime(_watchDurationMs)})");
-              
-              // Detect NEW Watch Lap
-              if (newLaps > _laps) {
-                 final lapDur = _watchDurationMs - _lastWatchLapTime;
-                 _watchLaps.add({
-                    'num': newLaps,
-                    'dur': lapDur,
-                 });
-                 _lastWatchLapTime = _watchDurationMs;
-                 _logComm("REC: WATCH LAP $newLaps (${_formatTime(lapDur)})");
+              if (state == "D" && _coachStopwatch.isRunning) {
+                _coachStopwatch.stop();
+                _logComm("WATCH FINISHED - AUTO STOP");
               }
-              _laps = newLaps;
-
-              if (_coachStopwatch.isRunning && _coachStopwatch.elapsed.inSeconds > 0) {
-                _calculatedSpeed = (_laps * poolLength) / _coachStopwatch.elapsed.inSeconds;
-              }
-
-              _csvLog.add("${now.toIso8601String()},LIVE,$_hr,$_laps,${_calculatedSpeed.toStringAsFixed(2)},$_watchDurationMs,${_coachStopwatch.elapsedMilliseconds}");
-
-              _hrX += 1;
-              _hrSpots.add(FlSpot(_hrX, _hr.toDouble()));
-              if (_hrSpots.length > 100) _hrSpots.removeAt(0);
+            } 
+            else if (!isH && parts.length >= 5) {
+              _watchVer = parts[1];
+              final newHr = _toInt(parts[2]);
+              if (newHr > 0) { _hr = newHr; }
+              _laps = _toInt(parts[3]);
+              _watchDurationMs = _toInt(parts[4]) * 1000;
+              _watchDistance = (_laps * poolLength).toInt();
             }
+
+            _logComm("TELEMETRY: HR($_hr) L($_laps) T(${_formatTime(_watchDurationMs)})");
+            
+            if (_laps > _lastLaps) {
+               final lapDur = _watchDurationMs - _lastWatchLapTime;
+               _watchLaps.add({
+                  'num': _laps,
+                  'dur': lapDur,
+               });
+               _lastWatchLapTime = _watchDurationMs;
+               _logComm("REC: WATCH LAP $_laps (${_formatTime(lapDur)})");
+            }
+            _lastLaps = _laps;
+
+            if (_coachStopwatch.isRunning && _coachStopwatch.elapsed.inSeconds > 0) {
+              _calculatedSpeed = (_laps * poolLength) / _coachStopwatch.elapsed.inSeconds;
+            }
+
+            _csvLog.add("${now.toIso8601String()},LIVE,$_hr,$_laps,${_calculatedSpeed.toStringAsFixed(2)},$_watchDurationMs,${_coachStopwatch.elapsedMilliseconds}");
+
+            _hrX += 1;
+            _hrSpots.add(FlSpot(_hrX, _hr.toDouble()));
+            if (_hrSpots.length > 100) _hrSpots.removeAt(0);
+          } else if (msgString.startsWith("S:")) {
+             // Burst Sync Data: S:hr:laps:dur:stk
+             final parts = msgString.split(":");
+             if (parts.length >= 5) {
+                final hr = _toInt(parts[1]);
+                final laps = _toInt(parts[2]);
+                final dur = _toInt(parts[3]) * 1000;
+                final stk = _toInt(parts[4]);
+                _logComm("SYNC DATA: HR($hr) L($laps) T(${_formatTime(dur)}) S($stk)");
+                
+                // Log to CSV as historical data
+                final ts = DateTime.now().toIso8601String();
+                _csvLog.add("$ts,SYNC,$hr,$laps,0.00,$dur,0");
+             }
           } else if (msgString.startsWith("EV:")) { 
              final event = msgString.substring(3);
              _logComm("EVENT: $event");
              if (event == 'STARTED') {
-                _reliableTimer?.cancel();
                 _coachStopwatch.reset();
                 _coachStopwatch.start();
                 _coachLaps.clear();
                 _logComm("WATCH CONFIRMED START!");
              } else if (event == 'STOPPED') {
-                _reliableTimer?.cancel();
                 _coachStopwatch.stop();
+             } else if (event == 'SYNC_DONE') {
+                _logComm("BURST SYNC COMPLETE!");
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Burst Sync Complete!")));
              }
           } else {
              _logComm("RAW: $msgString");
@@ -201,7 +221,6 @@ class _DashboardPageState extends State<DashboardPage> {
         _logComm("RX ERR: $e");
       });
 
-      // Listen for watch subscription (CMD link)
       _bleManager.subscriptionStream.listen((isSubscribed) {
         setState(() {
           _watchVer = isSubscribed ? "CMD: OK" : "CMD: Wait";
@@ -232,8 +251,6 @@ class _DashboardPageState extends State<DashboardPage> {
 
   int _toInt(dynamic v) => v is int ? v : (v is double ? v.toInt() : (int.tryParse(v.toString()) ?? 0));
 
-
-
   void _sendCommand(String cmd) {
     _logComm("SEND: $cmd");
     try { _bleManager.sendCommand(cmd); } catch (e) { _logComm("SEND ERR: $e"); }
@@ -251,16 +268,13 @@ class _DashboardPageState extends State<DashboardPage> {
     _sendCommand("LAP");
   }
 
-  Timer? _reliableTimer;
   void _startSync() {
     _coachStopwatch.stop(); 
     _coachStopwatch.reset();
     
-    // Broadcast countdown duration to watch immediately
     _logComm("SYNC START (5s Countdown)");
     _sendCommand("START:5"); 
     
-    // Start local countdown
     setState(() => _countdown = 5);
     _countdownTimer?.cancel();
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (t) {
@@ -269,11 +283,7 @@ class _DashboardPageState extends State<DashboardPage> {
       } else {
         setState(() => _countdown = 0);
         _countdownTimer?.cancel();
-        
-        // Final "Go" signal to watch (belt and suspenders)
         _sendCommand("START:0"); 
-        
-        // Start coach's ground truth timer
         _coachStopwatch.start();
         _logComm("WORKOUT STARTED!");
       }
@@ -292,6 +302,7 @@ class _DashboardPageState extends State<DashboardPage> {
       _imuMag = [];
       _hrX = 0;
       _laps = 0;
+      _lastLaps = 0;
       _calculatedSpeed = 0.0;
       _watchDurationMs = 0;
       _lastWatchLapTime = 0;
@@ -514,7 +525,7 @@ class _DashboardPageState extends State<DashboardPage> {
               _btn("PING", Colors.blueGrey, _sendPing),
               _btn("STOP", Colors.red, () {
                   if (_coachStopwatch.isRunning) {
-                    _coachLap(); // Implicit final lap
+                    _coachLap(); 
                   }
                   setState(() => _coachStopwatch.stop());
                   _sendCommand("STOP");

@@ -26,7 +26,7 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   final _garmin = WatchConnectivityGarmin();
-  final String appId = "f0e1d2c3-b4a5-9876-5432-10fedcba9876";
+  final String appId = "b4532aff-e39a-217b-649d-ca658bc23106";
   
   // Telemetry
   int _hr = 0;
