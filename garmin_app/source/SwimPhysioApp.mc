@@ -46,6 +46,7 @@ class SwimPhysioApp extends Application.AppBase {
     var isSyncing = false;
 
     var lastAccel = [0, 0, 0];
+    var lastGyro = [0, 0, 0];
 
     function initialize() { 
         AppBase.initialize(); 
@@ -58,6 +59,8 @@ class SwimPhysioApp extends Application.AppBase {
         lastRawString = "None";
         metricsBuffer = [] as Array<Array>;
         isSyncing = false;
+        lastAccel = [0, 0, 0];
+        lastGyro = [0, 0, 0];
     }
     
     function onStart(state) as Void { 
@@ -115,7 +118,10 @@ class SwimPhysioApp extends Application.AppBase {
         try {
             Sensor.setEnabledSensors([Sensor.SENSOR_HEARTRATE]);
             if (Sensor has :registerSensorDataListener) {
-                var options = { :accelerometer => { :enabled => true, :sampleRate => 10 } };
+                var options = { 
+                    :accelerometer => { :enabled => true, :sampleRate => 10 },
+                    :gyroscope => { :enabled => true, :sampleRate => 10 }
+                };
                 Sensor.registerSensorDataListener(method(:onSensorData), options);
             }
         } catch (e) {
@@ -125,17 +131,24 @@ class SwimPhysioApp extends Application.AppBase {
 
     function onSensorData(data as Sensor.SensorData) as Void {
         try {
-            if (data != null && data has :accelerometerData && data.accelerometerData != null) {
-                var accel = data.accelerometerData;
-                var x = accel.x;
-                var y = accel.y;
-                var z = accel.z;
-                
-                if (x != null && x.size() > 0) {
-                    lastAccel = [x[x.size()-1], y[y.size()-1], z[z.size()-1]];
-                    for (var i = 0; i < x.size(); i++) {
-                        var mag = Math.sqrt(x[i]*x[i] + y[i]*y[i] + z[i]*z[i]);
-                        processSample(mag);
+            if (data != null) {
+                if (data has :accelerometerData && data.accelerometerData != null) {
+                    var accel = data.accelerometerData;
+                    var x = accel.x;
+                    var y = accel.y;
+                    var z = accel.z;
+                    if (x != null && x.size() > 0) {
+                        lastAccel = [x[x.size()-1], y[y.size()-1], z[z.size()-1]];
+                        for (var i = 0; i < x.size(); i++) {
+                            var mag = Math.sqrt(x[i]*x[i] + y[i]*y[i] + z[i]*z[i]);
+                            processSample(mag);
+                        }
+                    }
+                }
+                if (data has :gyroscopeData && data.gyroscopeData != null) {
+                    var gyro = data.gyroscopeData;
+                    if (gyro.x != null && gyro.x.size() > 0) {
+                        lastGyro = [gyro.x[gyro.x.size()-1], gyro.y[gyro.y.size()-1], gyro.z[gyro.z.size()-1]];
                     }
                 }
             }
@@ -179,8 +192,8 @@ class SwimPhysioApp extends Application.AppBase {
             return;
         }
 
-        var item = metricsBuffer[0];
-        metricsBuffer = metricsBuffer.slice(1, metricsBuffer.size()) as Array<Array>;
+        var item = (metricsBuffer as Array<Array>)[0];
+        metricsBuffer = (metricsBuffer as Array<Array>).slice(1, metricsBuffer.size()) as Array<Array>;
         
         // S:hr:laps:dur:stk
         var msg = "S:" + item[0].toString() + ":" + item[1].toString() + ":" + item[2].toString() + ":" + item[3].toString();
