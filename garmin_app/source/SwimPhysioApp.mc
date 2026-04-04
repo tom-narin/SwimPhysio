@@ -13,7 +13,7 @@ import Toybox.Position;
 import Toybox.Communications;
 
 class SwimPhysioApp extends Application.AppBase {
-    public const APP_VERSION = "0.0.14";
+    public const APP_VERSION = "0.0.16";
     var session = null;
     var lastCmd = "IDLE";
     var manualLaps = 0;
@@ -41,12 +41,17 @@ class SwimPhysioApp extends Application.AppBase {
     var strokeDebounce = 600;   
     var isStrokeDetected = false;
 
-    // Buffers for Burst Sync
-    var metricsBuffer = [] as Array<Array>;
-    var isSyncing = false;
+    // PRE-ALLOCATED BUFFER
+    private var metricsBuffer as Array<Array<Number>>;
+    private var bufferWriteIndex = 0;
+    private var bufferCount = 0;
+    private const MAX_BUFFER_SIZE = 300;
 
-    var lastAccel = [0, 0, 0];
-    var lastGyro = [0, 0, 0];
+    var isSyncing = false;
+    var syncTimer = null;
+
+    var lastAccel = [0, 0, 0] as Array<Number>;
+    var lastGyro = [0, 0, 0] as Array<Number>;
 
     function initialize() { 
         AppBase.initialize(); 
@@ -57,10 +62,18 @@ class SwimPhysioApp extends Application.AppBase {
         lastScanResult = "None";
         lastBleError = "None";
         lastRawString = "None";
-        metricsBuffer = [] as Array<Array>;
+        
+        // Initialize pre-allocated buffer once
+        metricsBuffer = new [MAX_BUFFER_SIZE] as Array<Array<Number>>;
+        for (var i = 0; i < MAX_BUFFER_SIZE; i++) {
+            metricsBuffer[i] = [0, 0, 0, 0] as Array<Number>;
+        }
+        bufferWriteIndex = 0;
+        bufferCount = 0;
+
         isSyncing = false;
-        lastAccel = [0, 0, 0];
-        lastGyro = [0, 0, 0];
+        lastAccel = [0, 0, 0] as Array<Number>;
+        lastGyro = [0, 0, 0] as Array<Number>;
     }
     
     function onStart(state) as Void { 
@@ -92,7 +105,7 @@ class SwimPhysioApp extends Application.AppBase {
             } else {
                 hr = lastHr;
             }
-            if (hr > 0) { lastHr = hr; }
+            if (hr != null && hr > 0) { lastHr = hr; } else { hr = lastHr; }
             
             var dur = (session != null) ? ((actInfo != null && actInfo.timerTime != null) ? actInfo.timerTime : 0) : finalDur;
             var laps = (session != null) ? manualLaps : finalLaps;
@@ -101,7 +114,6 @@ class SwimPhysioApp extends Application.AppBase {
             var state = "I";
             if (session != null) {
                 state = "R";
-                // Buffer data at 1Hz during recording
                 addToBuffer(hr, laps, durSeconds, algoStrokes);
             } else if (finalDur > 0) {
                 state = "D";
@@ -138,17 +150,28 @@ class SwimPhysioApp extends Application.AppBase {
                     var y = accel.y;
                     var z = accel.z;
                     if (x != null && x.size() > 0) {
-                        lastAccel = [x[x.size()-1], y[y.size()-1], z[z.size()-1]];
+                        var lastIdx = x.size() - 1;
+                        (lastAccel as Array<Number>)[0] = x[lastIdx] as Number;
+                        (lastAccel as Array<Number>)[1] = y[lastIdx] as Number;
+                        (lastAccel as Array<Number>)[2] = z[lastIdx] as Number;
                         for (var i = 0; i < x.size(); i++) {
-                            var mag = Math.sqrt(x[i]*x[i] + y[i]*y[i] + z[i]*z[i]);
-                            processSample(mag);
+                            var ax = x[i];
+                            var ay = y[i];
+                            var az = z[i];
+                            if (ax != null && ay != null && az != null) {
+                                var mag = Math.sqrt(ax*ax + ay*ay + az*az);
+                                processSample(mag);
+                            }
                         }
                     }
                 }
                 if (data has :gyroscopeData && data.gyroscopeData != null) {
                     var gyro = data.gyroscopeData;
                     if (gyro.x != null && gyro.x.size() > 0) {
-                        lastGyro = [gyro.x[gyro.x.size()-1], gyro.y[gyro.y.size()-1], gyro.z[gyro.z.size()-1]];
+                        var lastIdx = gyro.x.size() - 1;
+                        (lastGyro as Array<Number>)[0] = gyro.x[lastIdx] as Number;
+                        (lastGyro as Array<Number>)[1] = gyro.y[lastIdx] as Number;
+                        (lastGyro as Array<Number>)[2] = gyro.z[lastIdx] as Number;
                     }
                 }
             }
@@ -171,34 +194,46 @@ class SwimPhysioApp extends Application.AppBase {
     }
 
     function addToBuffer(hr, laps, dur, strokes) as Void {
-        if (metricsBuffer.size() > 500) {
-            metricsBuffer = metricsBuffer.slice(1, 500) as Array<Array>;
+        // Zero-allocation update
+        var item = metricsBuffer[bufferWriteIndex] as Array<Number>;
+        item[0] = hr;
+        item[1] = laps;
+        item[2] = dur;
+        item[3] = strokes;
+        
+        bufferWriteIndex = (bufferWriteIndex + 1) % MAX_BUFFER_SIZE;
+        if (bufferCount < MAX_BUFFER_SIZE) {
+            bufferCount++;
         }
-        metricsBuffer = metricsBuffer + [[hr, laps, dur, strokes]];
     }
 
     function startBurstSync() as Void {
-        if (isSyncing || metricsBuffer.size() == 0) { return; }
+        if (isSyncing || bufferCount == 0) { return; }
         isSyncing = true;
         
-        var timer = new Timer.Timer();
-        timer.start(method(:onSyncStep), 300, true); 
+        if (syncTimer != null) { syncTimer.stop(); }
+        syncTimer = new Timer.Timer();
+        syncTimer.start(method(:onSyncStep), 300, true); 
     }
 
     function onSyncStep() as Void {
-        if (metricsBuffer.size() == 0) {
+        if (bufferCount == 0) {
             isSyncing = false;
+            if (syncTimer != null) { syncTimer.stop(); syncTimer = null; }
             bleDelegate.enqueueWrite("EV:SYNC_DONE");
             return;
         }
 
-        var item = (metricsBuffer as Array<Array>)[0];
-        metricsBuffer = (metricsBuffer as Array<Array>).slice(1, metricsBuffer.size()) as Array<Array>;
+        // Send from the OLDEST entry (manual circular buffer read)
+        var readIndex = (bufferWriteIndex - bufferCount + MAX_BUFFER_SIZE) % MAX_BUFFER_SIZE;
+        var item = metricsBuffer[readIndex] as Array<Number>;
         
         // S:hr:laps:dur:stk
-        var msg = "S:" + item[0].toString() + ":" + item[1].toString() + ":" + item[2].toString() + ":" + item[3].toString();
+        var msg = Lang.format("S:$1$:$2$:$3$:$4$", item);
         bleDelegate.enqueueWrite(msg);
         bleDelegate.processCommunication();
+        
+        bufferCount--;
     }
 
     function stopRecording(overrideDur as Lang.Number) as Void {
@@ -209,7 +244,7 @@ class SwimPhysioApp extends Application.AppBase {
             if (actInfo != null) {
                 finalDur = (overrideDur > 0) ? overrideDur : ((actInfo.timerTime != null) ? actInfo.timerTime : 0);
                 var nativeLaps = (actInfo has :elapsedLaps && actInfo.elapsedLaps != null) ? actInfo.elapsedLaps : 0;
-                finalLaps = (nativeLaps > 0) ? nativeLaps : manualLaps;
+                finalLaps = (nativeLaps > 0) ? nativeLaps.toNumber() : manualLaps;
                 var nativeDist = (actInfo has :elapsedDistance && actInfo.elapsedDistance != null) ? actInfo.elapsedDistance : 0;
                 finalDist = (nativeDist > 0) ? nativeDist.toNumber() : (finalLaps * 25);
             }
@@ -256,7 +291,7 @@ class SwimPhysioApp extends Application.AppBase {
             }
             stopRecording(overDur);
         } else if (baseCmd.find("LAP") != null) {
-            if (session != null && session.isRecording()) {
+            if (session != null && (session as ActivityRecording.Session).isRecording()) {
                 session.addLap();
                 manualLaps++;
                 vibrate(50, 100);
@@ -312,7 +347,11 @@ class SwimPhysioApp extends Application.AppBase {
             finalDur = 0;
             finalLaps = 0;
             finalDist = 0;
-            metricsBuffer = [] as Array<Array>;
+            
+            // Just reset the counts, don't re-allocate
+            bufferWriteIndex = 0;
+            bufferCount = 0;
+
             vibrate(100, 500);
             if (bleDelegate != null) { bleDelegate.enqueueWrite("EV:STARTED"); }
         } catch (e) {

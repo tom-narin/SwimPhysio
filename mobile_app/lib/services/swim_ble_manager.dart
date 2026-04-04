@@ -12,6 +12,8 @@ class SwimBleManager {
   Stream<String> get rxStream => _rxStreamController.stream;
 
   bool isAdvertising = false;
+  bool _isSubscribed = false;
+  Timer? _watchdogTimer;
 
   Future<void> initialize() async {
     // Request BLE permissions
@@ -43,10 +45,23 @@ class SwimBleManager {
     }
   }
 
+  void _startWatchdog() {
+    _watchdogTimer?.cancel();
+    _watchdogTimer = Timer.periodic(const Duration(seconds: 15), (timer) async {
+      // If we have no subscription, the watch is likely "stuck" in discovery.
+      // Restarting advertising can help the watch refresh its GATT cache.
+      if (!_isSubscribed) {
+        debugPrint("BLE Watchdog: No subscription detected. Refreshing advertising...");
+        await startAdvertising();
+      }
+    });
+  }
+
   Future<void> startAdvertising() async {
     try {
       // Always stop first to ensure a clean state
-      await stopAdvertising();
+      await BlePeripheral.stopAdvertising();
+      isAdvertising = false;
 
       // Destroy any existing services so we can rebuild the pipe cleanly
       await BlePeripheral.clearServices();
@@ -61,7 +76,6 @@ class SwimBleManager {
             debugPrint("Failed to decode BT data: $e");
           }
         }
-        // CRITICAL: Must return a valid WriteRequestResult (status 0 = SUCCESS), otherwise Native Android shoots down the Garmin connection with GATT_FAILURE!
         return WriteRequestResult(value: value, status: 0);
       });
 
@@ -69,11 +83,16 @@ class SwimBleManager {
         if (characteristicId.toLowerCase() == txCharacteristicUuid.toLowerCase()) {
           _lastDeviceId = deviceId;
           debugPrint("Watch ($deviceId / $name) Subscription: $isSubscribed");
+          _isSubscribed = isSubscribed;
           _subscriptionController.add(isSubscribed);
+          if (isSubscribed) {
+            _watchdogTimer?.cancel();
+          } else {
+            _startWatchdog();
+          }
         }
       });
 
-      // Handler for Garmin's Reverse Polling read trigger
       BlePeripheral.setReadRequestCallback((String deviceId, String characteristicId, int offset, Uint8List? value) {
         if (characteristicId.toLowerCase() == txCharacteristicUuid.toLowerCase()) {
           return ReadRequestResult(value: _currentTxBytes ?? Uint8List.fromList("IDLE:0".codeUnits));
@@ -105,7 +124,7 @@ class SwimBleManager {
                 AttributePermissions.readable.index,
                 AttributePermissions.writeable.index
               ],
-              value: Uint8List.fromList("IDLE:0".codeUnits), // Establish cache
+              value: Uint8List.fromList("IDLE:0".codeUnits),
             ),
           ],
         ),
@@ -140,5 +159,8 @@ class SwimBleManager {
     } catch (e) {
       debugPrint("BlePeripheral sendCommand err: $e");
     }
+  }
+}
+
   }
 }
