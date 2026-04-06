@@ -78,12 +78,9 @@ class SwimPhysioDebugView extends WatchUi.View {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         if (actInfo != null) {
-            var dist = (actInfo has :elapsedDistance && actInfo.elapsedDistance != null) ? actInfo.elapsedDistance : 0;
             var laps = (actInfo has :elapsedLaps && actInfo.elapsedLaps != null) ? actInfo.elapsedLaps : 0;
             var nativeStrokes = (actInfo has :strokes && actInfo.strokes != null) ? actInfo.strokes : 0;
             
-            dc.drawText(w/2, y, font, "Dist: " + dist.format("%.1f") + "m", Graphics.TEXT_JUSTIFY_CENTER);
-            y += step;
             dc.drawText(w/2, y, font, "Laps: " + laps, Graphics.TEXT_JUSTIFY_CENTER);
             y += step;
             dc.drawText(w/2, y, font, "Native Stk: " + nativeStrokes, Graphics.TEXT_JUSTIFY_CENTER);

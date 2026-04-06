@@ -1,0 +1,727 @@
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [WatchUi,1,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Graphics,2,14,22]; ]
+import Toybox.Graphics;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Activity,3,14,22]; ]
+import Toybox.Activity;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [System,4,14,20]; ]
+import Toybox.System;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [Application,5,14,25]; ]
+import Toybox.Application;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 6; @symbol_importdef<0> = [Toybox,6,7,13]; @symbol_importdef<1> = [Timer,6,14,19]; ]
+import Toybox.Timer;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 8; @symbol_classdef = [SwimPhysioDebugView,8,6,25]; @symbol_extends<0> = [WatchUi,8,34,41]; @symbol_extends<1> = [View,8,42,46]; ]
+class SwimPhysioDebugView extends WatchUi.View {
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 8; ]
+    <init> {
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 8; ]
+    static
+    <init> {
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 9; @position = 8; @symbol_vardef = [timer,9,8,13]; ]
+    var timer;
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 11; @symbol_functiondef = [initialize,11,13,23]; ]
+    function initialize() as Void {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_11_26_14_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 12 8 ]
+        symbol [ View %tmp.2 12 8 12 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 12 13 23 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 13 8 ]
+        symbol [ Timer %tmp.6 13 20 25 ];
+        %tmp.6 = getm $.Toybox.Timer;
+        symbol [ Timer %tmp.7 13 26 31 ];
+        %tmp.7 = getv function ? %tmp.6 :Timer;
+        %tmp.4 = newc %tmp.7 ();
+        symbol [ timer ? 13 8 13 ];
+        putv self :timer %tmp.4;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_11_26_14_4_stop:
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 16; @symbol_functiondef = [onShow,16,13,19]; ]
+    function onShow() {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_16_22_18_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 17 8 ]
+        symbol [ timer %tmp.2 17 8 13 ];
+        %tmp.2 = getv ? :timer;
+        symbol [ start %tmp.3 17 14 19 ];
+        %tmp.3 = getv function %tmp.2 :start;
+        %tmp.4 = self;
+        symbol [ method %tmp.5 17 20 26 ];
+        %tmp.5 = getv function %tmp.4 :method;
+        %tmp.7 = const :onTimer;
+        symbol [ onTimer %tmp.7 17 28 35 const ];
+        %tmp.8 = invoke %tmp.4 %tmp.5(%tmp.7);
+        %tmp.9 = 1000;
+        %tmp.10 = true;
+        invoke %tmp.2 %tmp.3(%tmp.8, %tmp.9, %tmp.10);
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_16_22_18_4_stop:
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 20; @symbol_functiondef = [onHide,20,13,19]; ]
+    function onHide() {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_20_22_22_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 21 8 ]
+        symbol [ timer %tmp.2 21 8 13 ];
+        %tmp.2 = getv ? :timer;
+        symbol [ stop %tmp.3 21 14 18 ];
+        %tmp.3 = getv function %tmp.2 :stop;
+        invoke %tmp.2 %tmp.3();
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_20_22_22_4_stop:
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 24; @symbol_functiondef = [onTimer,24,13,20]; ]
+    function onTimer() {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_24_23_26_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 25 8 ]
+        symbol [ WatchUi %tmp.1 25 8 15 ];
+        %tmp.1 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.2 25 16 29 ];
+        %tmp.2 = getv function %tmp.1 :requestUpdate;
+        invoke %tmp.1 %tmp.2();
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_24_23_26_4_stop:
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 28; @symbol_functiondef = [onUpdate,28,13,21]; @symbol_param<0> = [dc,28,22,24]; ]
+    function onUpdate(dc) {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 29 8 ]
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 29 8 10 ];
+        symbol [ setColor %tmp.2 29 11 19 ];
+        %tmp.2 = getv function %tmp.1 :setColor;
+        symbol [ Graphics %tmp.3 29 20 28 ];
+        %tmp.3 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.4 29 29 40 ];
+        %tmp.4 = getv %tmp.3 :COLOR_BLACK;
+        symbol [ Graphics %tmp.5 29 42 50 ];
+        %tmp.5 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.6 29 51 62 ];
+        %tmp.6 = getv %tmp.5 :COLOR_BLACK;
+        invoke %tmp.1 %tmp.2(%tmp.4, %tmp.6);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 30 8 ]
+        %tmp.7 = lgetv %dc;
+        symbol [ dc %tmp.7 30 8 10 ];
+        symbol [ clear %tmp.8 30 11 16 ];
+        %tmp.8 = getv function %tmp.7 :clear;
+        invoke %tmp.7 %tmp.8();
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 32 8 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 32 12 13 ];
+        %tmp.9 = lgetv %dc;
+        symbol [ dc %tmp.9 32 16 18 ];
+        symbol [ getWidth %tmp.10 32 19 27 ];
+        %tmp.10 = getv function %tmp.9 :getWidth;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        lputv %w.1 %tmp.11;
+        symbol [ w %w.1 32 12 13 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 33 8 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_stop" ]
+        %app.2 = local;
+        symbol [ app %app.2 33 12 15 ];
+        symbol [ Application %tmp.12 33 18 29 ];
+        %tmp.12 = getm $.Toybox.Application;
+        symbol [ getApp %tmp.13 33 30 36 ];
+        %tmp.13 = getv function %tmp.12 :getApp;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        lputv %app.2 %tmp.14;
+        symbol [ app %app.2 33 12 15 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 34 8 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_stop" ]
+        %actInfo.3 = local;
+        symbol [ actInfo %actInfo.3 34 12 19 ];
+        symbol [ Activity %tmp.15 34 22 30 ];
+        %tmp.15 = getm $.Toybox.Activity;
+        symbol [ getActivityInfo %tmp.16 34 31 46 ];
+        %tmp.16 = getv function %tmp.15 :getActivityInfo;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        lputv %actInfo.3 %tmp.17;
+        symbol [ actInfo %actInfo.3 34 12 19 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 35 8 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_stop" ]
+        %settings.4 = local;
+        symbol [ settings %settings.4 35 12 20 ];
+        symbol [ System %tmp.18 35 23 29 ];
+        %tmp.18 = getm $.Toybox.System;
+        symbol [ getDeviceSettings %tmp.19 35 30 47 ];
+        %tmp.19 = getv function %tmp.18 :getDeviceSettings;
+        %tmp.20 = invoke %tmp.18 %tmp.19();
+        lputv %settings.4 %tmp.20;
+        symbol [ settings %settings.4 35 12 20 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 37 8 ]
+        %tmp.21 = lgetv %dc;
+        symbol [ dc %tmp.21 37 8 10 ];
+        symbol [ setColor %tmp.22 37 11 19 ];
+        %tmp.22 = getv function %tmp.21 :setColor;
+        symbol [ Graphics %tmp.23 37 20 28 ];
+        %tmp.23 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.24 37 29 40 ];
+        %tmp.24 = getv %tmp.23 :COLOR_WHITE;
+        symbol [ Graphics %tmp.25 37 42 50 ];
+        %tmp.25 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.26 37 51 68 ];
+        %tmp.26 = getv %tmp.25 :COLOR_TRANSPARENT;
+        invoke %tmp.21 %tmp.22(%tmp.24, %tmp.26);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 38 8 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_stop" ]
+        %font.5 = local;
+        symbol [ font %font.5 38 12 16 ];
+        symbol [ Graphics %tmp.27 38 19 27 ];
+        %tmp.27 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.28 38 28 38 ];
+        %tmp.28 = getv %tmp.27 :FONT_XTINY;
+        lputv %font.5 %tmp.28;
+        symbol [ font %font.5 38 12 16 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 39 8 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_stop" ]
+        %step.6 = local;
+        symbol [ step %step.6 39 12 16 ];
+        %tmp.29 = lgetv %dc;
+        symbol [ dc %tmp.29 39 19 21 ];
+        symbol [ getFontHeight %tmp.30 39 22 35 ];
+        %tmp.30 = getv function %tmp.29 :getFontHeight;
+        %tmp.31 = lgetv %font.5;
+        symbol [ font %tmp.31 39 36 40 ];
+        %tmp.32 = invoke %tmp.29 %tmp.30(%tmp.31);
+        %tmp.33 = 2;
+        %tmp.34 = add %tmp.32 %tmp.33;
+        lputv %step.6 %tmp.34;
+        symbol [ step %step.6 39 12 16 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 40 8 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_stop" ]
+        %y.7 = local;
+        symbol [ y %y.7 40 12 13 ];
+        %tmp.35 = 20;
+        lputv %y.7 %tmp.35;
+        symbol [ y %y.7 40 12 13 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 43 8 ]
+        %tmp.36 = lgetv %dc;
+        symbol [ dc %tmp.36 43 8 10 ];
+        symbol [ setColor %tmp.37 43 11 19 ];
+        %tmp.37 = getv function %tmp.36 :setColor;
+        symbol [ Graphics %tmp.38 43 20 28 ];
+        %tmp.38 = getm $.Toybox.Graphics;
+        symbol [ COLOR_YELLOW %tmp.39 43 29 41 ];
+        %tmp.39 = getv %tmp.38 :COLOR_YELLOW;
+        symbol [ Graphics %tmp.40 43 43 51 ];
+        %tmp.40 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.41 43 52 69 ];
+        %tmp.41 = getv %tmp.40 :COLOR_TRANSPARENT;
+        invoke %tmp.36 %tmp.37(%tmp.39, %tmp.41);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 44 8 ]
+        %tmp.42 = lgetv %dc;
+        symbol [ dc %tmp.42 44 8 10 ];
+        symbol [ drawText %tmp.43 44 11 19 ];
+        %tmp.43 = getv function %tmp.42 :drawText;
+        %tmp.44 = lgetv %w.1;
+        symbol [ w %tmp.44 44 20 21 ];
+        %tmp.45 = 2;
+        %tmp.46 = div %tmp.44 %tmp.45;
+        %tmp.47 = lgetv %y.7;
+        symbol [ y %tmp.47 44 25 26 ];
+        symbol [ Graphics %tmp.48 44 28 36 ];
+        %tmp.48 = getm $.Toybox.Graphics;
+        symbol [ FONT_TINY %tmp.49 44 37 46 ];
+        %tmp.49 = getv %tmp.48 :FONT_TINY;
+        %tmp.50 = "DEBUG 1: COMM";
+        symbol [ Graphics %tmp.51 44 65 73 ];
+        %tmp.51 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.52 44 74 93 ];
+        %tmp.52 = getv %tmp.51 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.42 %tmp.43(%tmp.46, %tmp.47, %tmp.49, %tmp.50, %tmp.52);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 45 8 ]
+        %tmp.53 = lgetv %y.7;
+        symbol [ y %tmp.53 45 8 9 ];
+        %tmp.54 = lgetv %step.6;
+        symbol [ step %tmp.54 45 13 17 ];
+        %tmp.55 = 5;
+        %tmp.56 = add %tmp.54 %tmp.55;
+        %tmp.57 = add %tmp.53 %tmp.56;
+        lputv %y.7 %tmp.57;
+        symbol [ y %y.7 45 8 9 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 47 8 ]
+        %tmp.58 = lgetv %dc;
+        symbol [ dc %tmp.58 47 8 10 ];
+        symbol [ setColor %tmp.59 47 11 19 ];
+        %tmp.59 = getv function %tmp.58 :setColor;
+        symbol [ Graphics %tmp.60 47 20 28 ];
+        %tmp.60 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.61 47 29 40 ];
+        %tmp.61 = getv %tmp.60 :COLOR_WHITE;
+        symbol [ Graphics %tmp.62 47 42 50 ];
+        %tmp.62 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.63 47 51 68 ];
+        %tmp.63 = getv %tmp.62 :COLOR_TRANSPARENT;
+        invoke %tmp.58 %tmp.59(%tmp.61, %tmp.63);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 48 8 ]
+        %tmp.64 = lgetv %dc;
+        symbol [ dc %tmp.64 48 8 10 ];
+        symbol [ drawText %tmp.65 48 11 19 ];
+        %tmp.65 = getv function %tmp.64 :drawText;
+        %tmp.66 = 10;
+        %tmp.67 = lgetv %y.7;
+        symbol [ y %tmp.67 48 24 25 ];
+        %tmp.68 = lgetv %font.5;
+        symbol [ font %tmp.68 48 27 31 ];
+        %tmp.69 = "Phone: ";
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_begin:
+        %tmp.70 = lgetv %settings.4;
+        symbol [ settings %tmp.70 48 46 54 ];
+        symbol [ phoneConnected %tmp.71 48 55 69 ];
+        %tmp.71 = getv %tmp.70 :phoneConnected;
+        bf %tmp.71 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_true:
+        %tmp.72 = "OK";
+        push %tmp.72;
+        goto @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_else_false:
+        %tmp.73 = "DISCONN";
+        push %tmp.73;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_end:
+        %tmp.74 = phi [%tmp.71 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_begin] [%tmp.72 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_true] [%tmp.73 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_else_false] [%tmp.74 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_48_46_48_79_end];
+        %tmp.75 = add %tmp.69 %tmp.74;
+        symbol [ Graphics %tmp.76 48 91 99 ];
+        %tmp.76 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.77 48 100 117 ];
+        %tmp.77 = getv %tmp.76 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.64 %tmp.65(%tmp.66, %tmp.67, %tmp.68, %tmp.75, %tmp.77);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 49 8 ]
+        %tmp.78 = lgetv %y.7;
+        symbol [ y %tmp.78 49 8 9 ];
+        %tmp.79 = lgetv %step.6;
+        symbol [ step %tmp.79 49 13 17 ];
+        %tmp.80 = add %tmp.78 %tmp.79;
+        lputv %y.7 %tmp.80;
+        symbol [ y %y.7 49 8 9 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 50 8 ]
+        %tmp.81 = lgetv %dc;
+        symbol [ dc %tmp.81 50 8 10 ];
+        symbol [ drawText %tmp.82 50 11 19 ];
+        %tmp.82 = getv function %tmp.81 :drawText;
+        %tmp.83 = 10;
+        %tmp.84 = lgetv %y.7;
+        symbol [ y %tmp.84 50 24 25 ];
+        %tmp.85 = lgetv %font.5;
+        symbol [ font %tmp.85 50 27 31 ];
+        %tmp.86 = "Last CMD: ";
+        %tmp.87 = lgetv %app.2;
+        symbol [ app %tmp.87 50 48 51 ];
+        symbol [ lastCmd %tmp.88 50 52 59 ];
+        %tmp.88 = getv %tmp.87 :lastCmd;
+        %tmp.89 = add %tmp.86 %tmp.88;
+        symbol [ Graphics %tmp.90 50 61 69 ];
+        %tmp.90 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.91 50 70 87 ];
+        %tmp.91 = getv %tmp.90 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.81 %tmp.82(%tmp.83, %tmp.84, %tmp.85, %tmp.89, %tmp.91);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 51 8 ]
+        %tmp.92 = lgetv %y.7;
+        symbol [ y %tmp.92 51 8 9 ];
+        %tmp.93 = lgetv %step.6;
+        symbol [ step %tmp.93 51 13 17 ];
+        %tmp.94 = add %tmp.92 %tmp.93;
+        lputv %y.7 %tmp.94;
+        symbol [ y %y.7 51 8 9 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 52 8 ]
+        %tmp.95 = lgetv %dc;
+        symbol [ dc %tmp.95 52 8 10 ];
+        symbol [ drawText %tmp.96 52 11 19 ];
+        %tmp.96 = getv function %tmp.95 :drawText;
+        %tmp.97 = 10;
+        %tmp.98 = lgetv %y.7;
+        symbol [ y %tmp.98 52 24 25 ];
+        %tmp.99 = lgetv %font.5;
+        symbol [ font %tmp.99 52 27 31 ];
+        %tmp.100 = "Sess: ";
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_begin:
+        %tmp.101 = lgetv %app.2;
+        symbol [ app %tmp.101 52 45 48 ];
+        symbol [ session %tmp.102 52 49 56 ];
+        %tmp.102 = getv %tmp.101 :session;
+        %tmp.103 = null;
+        %tmp.104 = ne %tmp.102 %tmp.103;
+        bf %tmp.104 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_true:
+        %tmp.105 = "ACTIVE";
+        push %tmp.105;
+        goto @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_else_false:
+        %tmp.106 = "IDLE";
+        push %tmp.106;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_end:
+        %tmp.107 = phi [%tmp.104 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_begin] [%tmp.105 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_true] [%tmp.106 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_else_false] [%tmp.107 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_52_45_52_78_end];
+        %tmp.108 = add %tmp.100 %tmp.107;
+        symbol [ Graphics %tmp.109 52 87 95 ];
+        %tmp.109 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.110 52 96 113 ];
+        %tmp.110 = getv %tmp.109 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.95 %tmp.96(%tmp.97, %tmp.98, %tmp.99, %tmp.108, %tmp.110);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 53 8 ]
+        %tmp.111 = lgetv %y.7;
+        symbol [ y %tmp.111 53 8 9 ];
+        %tmp.112 = lgetv %step.6;
+        symbol [ step %tmp.112 53 13 17 ];
+        %tmp.113 = 10;
+        %tmp.114 = add %tmp.112 %tmp.113;
+        %tmp.115 = add %tmp.111 %tmp.114;
+        lputv %y.7 %tmp.115;
+        symbol [ y %y.7 53 8 9 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 56 8 ]
+        %tmp.116 = lgetv %dc;
+        symbol [ dc %tmp.116 56 8 10 ];
+        symbol [ setColor %tmp.117 56 11 19 ];
+        %tmp.117 = getv function %tmp.116 :setColor;
+        symbol [ Graphics %tmp.118 56 20 28 ];
+        %tmp.118 = getm $.Toybox.Graphics;
+        symbol [ COLOR_YELLOW %tmp.119 56 29 41 ];
+        %tmp.119 = getv %tmp.118 :COLOR_YELLOW;
+        symbol [ Graphics %tmp.120 56 43 51 ];
+        %tmp.120 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.121 56 52 69 ];
+        %tmp.121 = getv %tmp.120 :COLOR_TRANSPARENT;
+        invoke %tmp.116 %tmp.117(%tmp.119, %tmp.121);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 57 8 ]
+        %tmp.122 = lgetv %dc;
+        symbol [ dc %tmp.122 57 8 10 ];
+        symbol [ drawText %tmp.123 57 11 19 ];
+        %tmp.123 = getv function %tmp.122 :drawText;
+        %tmp.124 = lgetv %w.1;
+        symbol [ w %tmp.124 57 20 21 ];
+        %tmp.125 = 2;
+        %tmp.126 = div %tmp.124 %tmp.125;
+        %tmp.127 = lgetv %y.7;
+        symbol [ y %tmp.127 57 25 26 ];
+        symbol [ Graphics %tmp.128 57 28 36 ];
+        %tmp.128 = getm $.Toybox.Graphics;
+        symbol [ FONT_TINY %tmp.129 57 37 46 ];
+        %tmp.129 = getv %tmp.128 :FONT_TINY;
+        %tmp.130 = "DEBUG 2: DATA";
+        symbol [ Graphics %tmp.131 57 65 73 ];
+        %tmp.131 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.132 57 74 93 ];
+        %tmp.132 = getv %tmp.131 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.122 %tmp.123(%tmp.126, %tmp.127, %tmp.129, %tmp.130, %tmp.132);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 58 8 ]
+        %tmp.133 = lgetv %y.7;
+        symbol [ y %tmp.133 58 8 9 ];
+        %tmp.134 = lgetv %step.6;
+        symbol [ step %tmp.134 58 13 17 ];
+        %tmp.135 = 5;
+        %tmp.136 = add %tmp.134 %tmp.135;
+        %tmp.137 = add %tmp.133 %tmp.136;
+        lputv %y.7 %tmp.137;
+        symbol [ y %y.7 58 8 9 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 60 8 ]
+        %tmp.138 = lgetv %dc;
+        symbol [ dc %tmp.138 60 8 10 ];
+        symbol [ setColor %tmp.139 60 11 19 ];
+        %tmp.139 = getv function %tmp.138 :setColor;
+        symbol [ Graphics %tmp.140 60 20 28 ];
+        %tmp.140 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.141 60 29 40 ];
+        %tmp.141 = getv %tmp.140 :COLOR_WHITE;
+        symbol [ Graphics %tmp.142 60 42 50 ];
+        %tmp.142 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.143 60 51 68 ];
+        %tmp.143 = getv %tmp.142 :COLOR_TRANSPARENT;
+        invoke %tmp.138 %tmp.139(%tmp.141, %tmp.143);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 61 8 ]
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_8_77_8_if_stmt:
+        %tmp.144 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.144 61 12 19 ];
+        %tmp.145 = null;
+        %tmp.146 = ne %tmp.144 %tmp.145;
+        bf %tmp.146 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_8_77_8_if_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_8_77_8_if_true:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_29_75_8_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 62 12 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_29_75_8_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_29_75_8_stop" ]
+        %dist.8 = local;
+        symbol [ dist %dist.8 62 16 20 ];
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_begin:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_24_62_83_begin:
+        %tmp.147 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.147 62 24 31 ];
+        %tmp.148 = as %tmp.147 { (!Null) };
+        %tmp.150 = const :elapsedDistance;
+        symbol [ elapsedDistance %tmp.150 62 37 52 const ];
+        %tmp.151 = canhazplz %tmp.148 %tmp.150;
+        bf %tmp.151 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_56_62_83_true:
+        %tmp.152 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.152 62 56 63 ];
+        %tmp.153 = as %tmp.152 { (interface { var elapsedDistance; }) && (!Null) };
+        symbol [ elapsedDistance %tmp.154 62 64 79 ];
+        %tmp.154 = getv %tmp.153 :elapsedDistance;
+        %tmp.155 = null;
+        %tmp.156 = ne %tmp.154 %tmp.155;
+        push %tmp.156;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_56_62_83_end:
+        %tmp.157 = phi [%tmp.151 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_24_62_83_begin] [%tmp.156 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_56_62_83_true] [%tmp.157 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_56_62_83_end];
+        bf %tmp.157 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_true:
+        %tmp.158 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.158 62 91 98 ];
+        %tmp.159 = as %tmp.158 { (interface { var elapsedDistance; }) && (!Null) };
+        symbol [ elapsedDistance %tmp.160 62 99 114 ];
+        %tmp.160 = getv %tmp.159 :elapsedDistance;
+        push %tmp.160;
+        goto @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_else_false:
+        %tmp.161 = 0;
+        push %tmp.161;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_end:
+        %tmp.162 = phi [%tmp.157 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_begin] [%tmp.160 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_true] [%tmp.161 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_else_false] [%tmp.162 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_62_23_62_117_end];
+        lputv %dist.8 %tmp.162;
+        symbol [ dist %dist.8 62 16 20 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 63 12 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_29_75_8_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_29_75_8_stop" ]
+        %laps.9 = local;
+        symbol [ laps %laps.9 63 16 20 ];
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_begin:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_24_63_75_begin:
+        %tmp.163 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.163 63 24 31 ];
+        %tmp.164 = as %tmp.163 { (!Null) };
+        %tmp.166 = const :elapsedLaps;
+        symbol [ elapsedLaps %tmp.166 63 37 48 const ];
+        %tmp.167 = canhazplz %tmp.164 %tmp.166;
+        bf %tmp.167 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_52_63_75_true:
+        %tmp.168 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.168 63 52 59 ];
+        %tmp.169 = as %tmp.168 { (interface { var elapsedLaps; }) && (!Null) };
+        symbol [ elapsedLaps %tmp.170 63 60 71 ];
+        %tmp.170 = getv %tmp.169 :elapsedLaps;
+        %tmp.171 = null;
+        %tmp.172 = ne %tmp.170 %tmp.171;
+        push %tmp.172;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_52_63_75_end:
+        %tmp.173 = phi [%tmp.167 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_24_63_75_begin] [%tmp.172 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_52_63_75_true] [%tmp.173 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_52_63_75_end];
+        bf %tmp.173 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_true:
+        %tmp.174 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.174 63 83 90 ];
+        %tmp.175 = as %tmp.174 { (interface { var elapsedLaps; }) && (!Null) };
+        symbol [ elapsedLaps %tmp.176 63 91 102 ];
+        %tmp.176 = getv %tmp.175 :elapsedLaps;
+        push %tmp.176;
+        goto @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_else_false:
+        %tmp.177 = 0;
+        push %tmp.177;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_end:
+        %tmp.178 = phi [%tmp.173 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_begin] [%tmp.176 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_true] [%tmp.177 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_else_false] [%tmp.178 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_63_23_63_105_end];
+        lputv %laps.9 %tmp.178;
+        symbol [ laps %laps.9 63 16 20 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 64 12 ]
+        [ "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_29_75_8_start" "D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_29_75_8_stop" ]
+        %nativeStrokes.10 = local;
+        symbol [ nativeStrokes %nativeStrokes.10 64 16 29 ];
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_begin:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_33_64_76_begin:
+        %tmp.179 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.179 64 33 40 ];
+        %tmp.180 = as %tmp.179 { (!Null) };
+        %tmp.182 = const :strokes;
+        symbol [ strokes %tmp.182 64 46 53 const ];
+        %tmp.183 = canhazplz %tmp.180 %tmp.182;
+        bf %tmp.183 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_57_64_76_true:
+        %tmp.184 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.184 64 57 64 ];
+        %tmp.185 = as %tmp.184 { (interface { var strokes; }) && (!Null) };
+        symbol [ strokes %tmp.186 64 65 72 ];
+        %tmp.186 = getv %tmp.185 :strokes;
+        %tmp.187 = null;
+        %tmp.188 = ne %tmp.186 %tmp.187;
+        push %tmp.188;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_57_64_76_end:
+        %tmp.189 = phi [%tmp.183 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_33_64_76_begin] [%tmp.188 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_57_64_76_true] [%tmp.189 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_57_64_76_end];
+        bf %tmp.189 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_true:
+        %tmp.190 = lgetv %actInfo.3;
+        symbol [ actInfo %tmp.190 64 84 91 ];
+        %tmp.191 = as %tmp.190 { (interface { var strokes; }) && (!Null) };
+        symbol [ strokes %tmp.192 64 92 99 ];
+        %tmp.192 = getv %tmp.191 :strokes;
+        push %tmp.192;
+        goto @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_else_false:
+        %tmp.193 = 0;
+        push %tmp.193;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_end:
+        %tmp.194 = phi [%tmp.189 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_begin] [%tmp.192 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_true] [%tmp.193 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_else_false] [%tmp.194 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_64_32_64_102_end];
+        lputv %nativeStrokes.10 %tmp.194;
+        symbol [ nativeStrokes %nativeStrokes.10 64 16 29 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 66 12 ]
+        %tmp.195 = lgetv %dc;
+        symbol [ dc %tmp.195 66 12 14 ];
+        symbol [ drawText %tmp.196 66 15 23 ];
+        %tmp.196 = getv function %tmp.195 :drawText;
+        %tmp.197 = 10;
+        %tmp.198 = lgetv %y.7;
+        symbol [ y %tmp.198 66 28 29 ];
+        %tmp.199 = lgetv %font.5;
+        symbol [ font %tmp.199 66 31 35 ];
+        %tmp.200 = "Dist: ";
+        %tmp.201 = lgetv %dist.8;
+        symbol [ dist %tmp.201 66 48 52 ];
+        symbol [ format %tmp.202 66 53 59 ];
+        %tmp.202 = getv function %tmp.201 :format;
+        %tmp.203 = "%.1f";
+        %tmp.204 = invoke %tmp.201 %tmp.202(%tmp.203);
+        %tmp.205 = add %tmp.200 %tmp.204;
+        %tmp.206 = "m";
+        %tmp.207 = add %tmp.205 %tmp.206;
+        symbol [ Graphics %tmp.208 66 75 83 ];
+        %tmp.208 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.209 66 84 101 ];
+        %tmp.209 = getv %tmp.208 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.195 %tmp.196(%tmp.197, %tmp.198, %tmp.199, %tmp.207, %tmp.209);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 67 12 ]
+        %tmp.210 = lgetv %y.7;
+        symbol [ y %tmp.210 67 12 13 ];
+        %tmp.211 = lgetv %step.6;
+        symbol [ step %tmp.211 67 17 21 ];
+        %tmp.212 = add %tmp.210 %tmp.211;
+        lputv %y.7 %tmp.212;
+        symbol [ y %y.7 67 12 13 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 68 12 ]
+        %tmp.213 = lgetv %dc;
+        symbol [ dc %tmp.213 68 12 14 ];
+        symbol [ drawText %tmp.214 68 15 23 ];
+        %tmp.214 = getv function %tmp.213 :drawText;
+        %tmp.215 = 10;
+        %tmp.216 = lgetv %y.7;
+        symbol [ y %tmp.216 68 28 29 ];
+        %tmp.217 = lgetv %font.5;
+        symbol [ font %tmp.217 68 31 35 ];
+        %tmp.218 = "Laps: ";
+        %tmp.219 = lgetv %laps.9;
+        symbol [ laps %tmp.219 68 48 52 ];
+        %tmp.220 = add %tmp.218 %tmp.219;
+        symbol [ Graphics %tmp.221 68 54 62 ];
+        %tmp.221 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.222 68 63 80 ];
+        %tmp.222 = getv %tmp.221 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.213 %tmp.214(%tmp.215, %tmp.216, %tmp.217, %tmp.220, %tmp.222);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 69 12 ]
+        %tmp.223 = lgetv %y.7;
+        symbol [ y %tmp.223 69 12 13 ];
+        %tmp.224 = lgetv %step.6;
+        symbol [ step %tmp.224 69 17 21 ];
+        %tmp.225 = add %tmp.223 %tmp.224;
+        lputv %y.7 %tmp.225;
+        symbol [ y %y.7 69 12 13 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 70 12 ]
+        %tmp.226 = lgetv %dc;
+        symbol [ dc %tmp.226 70 12 14 ];
+        symbol [ drawText %tmp.227 70 15 23 ];
+        %tmp.227 = getv function %tmp.226 :drawText;
+        %tmp.228 = 10;
+        %tmp.229 = lgetv %y.7;
+        symbol [ y %tmp.229 70 28 29 ];
+        %tmp.230 = lgetv %font.5;
+        symbol [ font %tmp.230 70 31 35 ];
+        %tmp.231 = "Native Stk: ";
+        %tmp.232 = lgetv %nativeStrokes.10;
+        symbol [ nativeStrokes %tmp.232 70 54 67 ];
+        %tmp.233 = add %tmp.231 %tmp.232;
+        symbol [ Graphics %tmp.234 70 69 77 ];
+        %tmp.234 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.235 70 78 95 ];
+        %tmp.235 = getv %tmp.234 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.226 %tmp.227(%tmp.228, %tmp.229, %tmp.230, %tmp.233, %tmp.235);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 71 12 ]
+        %tmp.236 = lgetv %y.7;
+        symbol [ y %tmp.236 71 12 13 ];
+        %tmp.237 = lgetv %step.6;
+        symbol [ step %tmp.237 71 17 21 ];
+        %tmp.238 = add %tmp.236 %tmp.237;
+        lputv %y.7 %tmp.238;
+        symbol [ y %y.7 71 12 13 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 72 12 ]
+        %tmp.239 = lgetv %dc;
+        symbol [ dc %tmp.239 72 12 14 ];
+        symbol [ drawText %tmp.240 72 15 23 ];
+        %tmp.240 = getv function %tmp.239 :drawText;
+        %tmp.241 = 10;
+        %tmp.242 = lgetv %y.7;
+        symbol [ y %tmp.242 72 28 29 ];
+        %tmp.243 = lgetv %font.5;
+        symbol [ font %tmp.243 72 31 35 ];
+        %tmp.244 = "Algo Stk: ";
+        %tmp.245 = lgetv %app.2;
+        symbol [ app %tmp.245 72 52 55 ];
+        symbol [ algoStrokes %tmp.246 72 56 67 ];
+        %tmp.246 = getv %tmp.245 :algoStrokes;
+        %tmp.247 = add %tmp.244 %tmp.246;
+        symbol [ Graphics %tmp.248 72 69 77 ];
+        %tmp.248 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.249 72 78 95 ];
+        %tmp.249 = getv %tmp.248 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.239 %tmp.240(%tmp.241, %tmp.242, %tmp.243, %tmp.247, %tmp.249);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 73 12 ]
+        %tmp.250 = lgetv %y.7;
+        symbol [ y %tmp.250 73 12 13 ];
+        %tmp.251 = lgetv %step.6;
+        symbol [ step %tmp.251 73 17 21 ];
+        %tmp.252 = add %tmp.250 %tmp.251;
+        lputv %y.7 %tmp.252;
+        symbol [ y %y.7 73 12 13 ];
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 74 12 ]
+        %tmp.253 = lgetv %dc;
+        symbol [ dc %tmp.253 74 12 14 ];
+        symbol [ drawText %tmp.254 74 15 23 ];
+        %tmp.254 = getv function %tmp.253 :drawText;
+        %tmp.255 = 10;
+        %tmp.256 = lgetv %y.7;
+        symbol [ y %tmp.256 74 28 29 ];
+        %tmp.257 = lgetv %font.5;
+        symbol [ font %tmp.257 74 31 35 ];
+        %tmp.258 = "Diff: ";
+        %tmp.259 = lgetv %nativeStrokes.10;
+        symbol [ nativeStrokes %tmp.259 74 49 62 ];
+        %tmp.260 = lgetv %app.2;
+        symbol [ app %tmp.260 74 65 68 ];
+        symbol [ algoStrokes %tmp.261 74 69 80 ];
+        %tmp.261 = getv %tmp.260 :algoStrokes;
+        %tmp.262 = sub %tmp.259 %tmp.261;
+        %tmp.263 = add %tmp.258 %tmp.262;
+        symbol [ Graphics %tmp.264 74 83 91 ];
+        %tmp.264 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_LEFT %tmp.265 74 92 109 ];
+        %tmp.265 = getv %tmp.264 :TEXT_JUSTIFY_LEFT;
+        invoke %tmp.253 %tmp.254(%tmp.255, %tmp.256, %tmp.257, %tmp.263, %tmp.265);
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_29_75_8_stop:
+        goto @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_8_77_8_if_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_8_77_8_if_else_false:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_75_15_77_8_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc" 76 12 ]
+        %tmp.266 = lgetv %dc;
+        symbol [ dc %tmp.266 76 12 14 ];
+        symbol [ drawText %tmp.267 76 15 23 ];
+        %tmp.267 = getv function %tmp.266 :drawText;
+        %tmp.268 = lgetv %w.1;
+        symbol [ w %tmp.268 76 24 25 ];
+        %tmp.269 = 2;
+        %tmp.270 = div %tmp.268 %tmp.269;
+        %tmp.271 = lgetv %y.7;
+        symbol [ y %tmp.271 76 29 30 ];
+        %tmp.272 = lgetv %font.5;
+        symbol [ font %tmp.272 76 32 36 ];
+        %tmp.273 = "No Activity Info";
+        symbol [ Graphics %tmp.274 76 58 66 ];
+        %tmp.274 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.275 76 67 86 ];
+        %tmp.275 = getv %tmp.274 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.266 %tmp.267(%tmp.270, %tmp.271, %tmp.272, %tmp.273, %tmp.275);
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_75_15_77_8_stop:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_61_8_77_8_if_end:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDebugView_mc_28_26_78_4_stop:
+    }
+}
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDebugView.mc"; @line = 1; ]
+<init> {
+}

@@ -1,8 +1,9 @@
-import 'dart:io';
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'services/swim_ble_manager.dart';
+import 'services/database_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -32,7 +33,8 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   final _bleManager = SwimBleManager();
-  final String appVersion = "V1.02 (BLE)";
+  final _dbService = DatabaseService();
+  final String appVersion = "V1.10 (Sync)";
   
   // Watch Data
   int _hr = 0;
@@ -42,18 +44,21 @@ class _DashboardPageState extends State<DashboardPage> {
   int _laps = 0;
   int _lastLaps = 0;
   int _watchDistance = 0;
+  int _strokes = 0;
   String _watchVer = "Unknown";
   bool _isConnected = false;
   DateTime? _lastSyncTime;
-  List<String> _csvLog = ["Timestamp,Source,HR,Laps,Speed,Duration,Coach_Time"];
+  Timer? _pollingTimer;
+  Timer? _handshakeTimer;
+  int _handshakeSeq = 0;
   
-  bool _pluginSupported = false;
-  bool _pluginPaired = false;
-  bool _pluginReachable = false;
+  // Buffers for saving to DB
+  List<SessionDataPoint> _currentSessionPoints = [];
+  DateTime? _sessionStartTime;
 
   // IMU Data
-  List<double> _imuMag = [];
   List<FlSpot> _imuSpots = [];
+  String _lastCommand = "IDLE";
   
   // Comm Debug Log
   List<String> _commLog = [];
@@ -82,12 +87,36 @@ class _DashboardPageState extends State<DashboardPage> {
     super.initState();
     _requestPermissions();
     _uiTimer = Timer.periodic(const Duration(milliseconds: 100), (t) => setState(() {}));
+    _pollingTimer = Timer.periodic(const Duration(milliseconds: 500), (t) {
+      if (_isConnected) {
+        if (_lastSyncTime != null && DateTime.now().difference(_lastSyncTime!).inSeconds > 5) {
+          setState(() {
+            _isConnected = false;
+            if (_watchVer == "Recording") _watchVer = "Lost Link";
+          });
+        }
+      }
+    });
+    
+    _handshakeTimer = Timer.periodic(const Duration(seconds: 3), (t) {
+      if (_lastCommand.startsWith("START") || 
+          _lastCommand.startsWith("STOP") || 
+          _lastCommand.startsWith("LAP") || 
+          _lastCommand.startsWith("PING") ||
+          _lastCommand.startsWith("SYNC")) {
+          return; 
+      }
+      _handshakeSeq++;
+      _sendCommand("REQ:HR:$_handshakeSeq");
+    });
   }
 
   @override
   void dispose() {
     _uiTimer?.cancel();
     _countdownTimer?.cancel();
+    _pollingTimer?.cancel();
+    _handshakeTimer?.cancel();
     super.dispose();
   }
 
@@ -111,122 +140,89 @@ class _DashboardPageState extends State<DashboardPage> {
 
   void _sendPing() {
     _pingCount++;
-    _logComm("SEND: PING #$_pingCount");
-    try { 
-      _bleManager.sendCommand("PING:$_pingCount"); 
-    } catch (e) { 
-      _logComm("SEND ERR: $e"); 
-    }
+    _sendCommand("PING:$_pingCount");
   }
 
   Future<void> _initBle() async {
     try {
       await _bleManager.initialize();
       await _bleManager.startAdvertising();
-      
       _logComm("BLE Peripheral Started");
-      _refreshDiagnostics();
 
       _bleManager.rxStream.listen((msgString) {
-        _logComm("RAW RX: '$msgString'");
         final now = DateTime.now();
         setState(() {
           _isConnected = true;
           _lastSyncTime = now;
           
-          if (msgString.startsWith("H:")) { 
-            final parts = msgString.split(":");
-            if (parts.length >= 5) {
-              final state = parts[1];
-              final newHr = _toInt(parts[2]);
-              if (newHr > 0) { _hr = newHr; }
-              _laps = _toInt(parts[3]);
-              _watchDurationMs = _toInt(parts[4]);
-              _watchDistance = (_laps * poolLength).toInt();
-              
-              _watchVer = state == "R" ? "Recording" : (state == "D" ? "Done" : "Idle");
-              
-              if (state == "R") {
-                // Plot live HR during recording
-                _hrX += 1;
-                _hrSpots.add(FlSpot(_hrX, _hr.toDouble()));
-                if (_hrSpots.length > 100) _hrSpots.removeAt(0);
+          // 1. ACK HANDLER (v0.09)
+          if (msgString.startsWith("ACK:")) {
+            final ackCmd = msgString.substring(4);
+            _logComm("Watch ACK: $ackCmd");
+            if (_lastCommand.startsWith(ackCmd)) {
+              _sendCommand("IDLE"); 
+            }
+            return;
+          }
 
+          // 2. HEARTBEAT TELEMETRY (v0.08)
+          if (msgString.startsWith("H")) { 
+            if (msgString.length >= 16) {
+              final state = msgString.substring(1, 2);
+              _hr = _toInt(msgString.substring(2, 5));
+              _laps = _toInt(msgString.substring(5, 7));
+              _strokes = _toInt(msgString.substring(7, 9));
+              _watchDurationMs = _toInt(msgString.substring(9, 16));
+              _watchDistance = (_laps * poolLength).toInt();
+              _watchVer = state == "R" ? "Recording" : (state == "D" ? "Done" : "Idle");
+
+              if (state == "R") {
+                if (_sessionStartTime == null) _sessionStartTime = now;
+                if (_hr > 0) {
+                  _hrX += 1;
+                  _hrSpots.add(FlSpot(_hrX, _hr.toDouble()));
+                  if (_hrSpots.length > 100) _hrSpots.removeAt(0);
+                  _currentSessionPoints.add(SessionDataPoint(
+                    sessionId: 0, type: 'HR', timestampMs: _watchDurationMs, val1: _hr.toDouble(),
+                  ));
+                }
                 if (_laps > _lastLaps) {
                    final lapDur = _watchDurationMs - _lastWatchLapTime;
-                   _watchLaps.add({
-                      'num': _laps,
-                      'dur': lapDur,
-                   });
+                   _watchLaps.add({'num': _laps, 'dur': lapDur});
                    _lastWatchLapTime = _watchDurationMs;
-                   _logComm("REC: WATCH LAP $_laps (${_formatTime(lapDur)})");
                 }
                 _lastLaps = _laps;
-
                 if (_coachStopwatch.isRunning && _coachStopwatch.elapsed.inSeconds > 0) {
                   _calculatedSpeed = (_laps * poolLength) / _coachStopwatch.elapsed.inSeconds;
                 }
-
-                _csvLog.add("${now.toIso8601String()},LIVE,$_hr,$_laps,${_calculatedSpeed.toStringAsFixed(2)},$_watchDurationMs,${_coachStopwatch.elapsedMilliseconds}");
               }
-
               if (state == "D" && _coachStopwatch.isRunning) {
                 _coachStopwatch.stop();
                 _logComm("WATCH FINISHED - AUTO STOP");
               }
             } 
-          } else if (msgString.startsWith("PR:")) {
-             // Response from watch: PR:SEQ:SYSTEM_MS
-             final parts = msgString.split(":");
-             if (parts.length >= 3) {
-                final seq = parts[1];
-                final watchMs = _toInt(parts[2]);
-                _logComm("PING RESPONSE: #$seq WatchTime($watchMs ms)");
-             }
-          } else if (msgString.startsWith("S:")) {
-             // Burst Sync Metrics: S:hr:laps:dur:stk
-             final parts = msgString.split(":");
-             if (parts.length >= 5) {
-                final hr = _toInt(parts[1]);
-                final laps = _toInt(parts[2]);
-                final dur = _toInt(parts[3]);
-                final stk = _toInt(parts[4]);
-                _logComm("SYNC METRICS: HR($hr) L($laps) T(${_formatTime(dur)}) S($stk)");
-                
-                final ts = DateTime.now().toIso8601String();
-                _csvLog.add("$ts,SYNC_METRIC,$hr,$laps,0.00,$dur,0");
-             }
-          } else if (msgString.startsWith("A:")) {
-             // Raw IMU Data: A:ax:ay:az
-             final parts = msgString.split(":");
-             if (parts.length >= 4) {
-                final ax = double.tryParse(parts[1]) ?? 0.0;
-                final ay = double.tryParse(parts[2]) ?? 0.0;
-                final az = double.tryParse(parts[3]) ?? 0.0;
-                final mag = math.sqrt(ax*ax + ay*ay + az*az);
-                
-                _imuMag.add(mag);
-                if (_imuMag.length > 200) _imuMag.removeAt(0);
-                
-                _imuSpots.add(FlSpot(_imuSpots.length.toDouble(), mag)); 
-                if (_imuSpots.length > 100) _imuSpots.removeAt(0);
-                
-                final ts = DateTime.now().toIso8601String();
-                _csvLog.add("$ts,ACC,$ax,$ay,$az,0,0");
-             }
-          } else if (msgString.startsWith("EV:")) { 
+          } 
+          // 3. EVENT MESSAGES
+          else if (msgString.startsWith("EV:")) { 
              final event = msgString.substring(3);
              _logComm("EVENT: $event");
              if (event == 'STARTED') {
+                _sessionStartTime = now;
+                _currentSessionPoints.clear();
+                _hrSpots.clear();
+                _imuSpots.clear();
+                _hrX = 0;
                 _coachStopwatch.reset();
                 _coachStopwatch.start();
                 _coachLaps.clear();
                 _logComm("WATCH CONFIRMED START!");
              } else if (event == 'STOPPED') {
                 _coachStopwatch.stop();
+                _logComm("STOPPED! Requesting Sync...");
+                Future.delayed(const Duration(milliseconds: 500), () => _sendCommand("SYNC:1"));
              } else if (event == 'SYNC_DONE') {
                 _logComm("BURST SYNC COMPLETE!");
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Burst Sync Complete!")));
+                _saveSession();
              }
           }
         });
@@ -235,38 +231,104 @@ class _DashboardPageState extends State<DashboardPage> {
       });
 
       _bleManager.subscriptionStream.listen((isSubscribed) {
-        setState(() {
-          _watchVer = isSubscribed ? "CMD: OK" : "CMD: Wait";
-        });
-        _logComm(isSubscribed ? "WATCH SUBSCRIBED TO COMMANDS" : "WATCH UNSUBSCRIBED");
+        _logComm(isSubscribed ? "WATCH SUBSCRIBED" : "WATCH UNSUBSCRIBED");
       });
 
+      _bleManager.eventStream.listen((event) {
+        _logComm(event);
+      });
     } catch (e) {
-      _logComm("BLE INIT ERR: $e");
+      _logComm("INIT ERR: $e");
     }
   }
 
-  Future<void> _refreshDiagnostics() async {
-    _logComm("DEEP RESET: Restarting BLE Peripheral...");
+  void _startSession() {
+    final targetTime = DateTime.now().millisecondsSinceEpoch + 5000;
+    _sendCommand("START:$targetTime");
+    _logComm("SCHEDULING START AT: +5s");
+    
+    setState(() => _countdown = 5);
+    _countdownTimer?.cancel();
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (_countdown > 1) {
+        setState(() => _countdown--);
+      } else {
+        setState(() => _countdown = 0);
+        _countdownTimer?.cancel();
+        _coachStopwatch.start();
+        _logComm("LOCAL START!");
+      }
+    });
+  }
+
+  void _stopSession() {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    _sendCommand("STOP:$now");
+    _logComm("SYNCING STOP");
+    _coachStopwatch.stop();
+  }
+
+  void _resetAll() {
+    setState(() {
+      _coachStopwatch.reset();
+      _coachLaps.clear();
+      _coachLapCount = 0;
+      _coachDistance = 0.0;
+      _lastLapTime = 0;
+      _hrSpots.clear();
+      _imuSpots.clear();
+      _hrX = 0;
+      _laps = 0;
+      _lastLaps = 0;
+      _calculatedSpeed = 0.0;
+      _watchDurationMs = 0;
+      _lastWatchLapTime = 0;
+      _watchLaps.clear();
+      _commLog.clear();
+      _currentSessionPoints.clear();
+      _sessionStartTime = null;
+      _isConnected = false;
+      _watchVer = "Idle";
+    });
+  }
+
+  Future<void> _saveSession() async {
+    if (_currentSessionPoints.isEmpty) return;
     try {
-      await _bleManager.startAdvertising();
-      setState(() {
-        _pluginSupported = true;
-        _pluginPaired = true;
-        _pluginReachable = true;
-        _watchVer = "Reset OK";
-      });
-      _logComm("BLE Peripheral RESTARTED (Name: SwimPhysio)");
+      final session = SwimSession(
+        startTime: (_sessionStartTime ?? DateTime.now()).toIso8601String(),
+        durationMs: _watchDurationMs,
+        laps: _laps,
+        poolLength: poolLength,
+      );
+      final id = await _dbService.insertSession(session);
+      await _dbService.insertDataPoints(_currentSessionPoints.map((p) => SessionDataPoint(
+        sessionId: id, type: p.type, timestampMs: p.timestampMs, val1: p.val1, val2: p.val2, val3: p.val3,
+      )).toList());
+      _logComm("SESSION SAVED (ID: $id)");
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Session #$id Saved!")));
     } catch (e) {
-      _logComm("RESET ERR: $e");
+      _logComm("SAVE ERR: $e");
     }
   }
 
   int _toInt(dynamic v) => v is int ? v : (v is double ? v.toInt() : (int.tryParse(v.toString()) ?? 0));
 
   void _sendCommand(String cmd) {
+    _lastCommand = cmd;
     _logComm("SEND: $cmd");
-    try { _bleManager.sendCommand(cmd); } catch (e) { _logComm("SEND ERR: $e"); }
+    try { 
+      _bleManager.sendCommand(cmd); 
+    } catch (e) { 
+      _logComm("SEND ERR: $e"); 
+    }
+    if (cmd.startsWith("START") || cmd.startsWith("STOP") || cmd.startsWith("LAP") || cmd.startsWith("PING")) {
+      Timer(const Duration(seconds: 5), () {
+        if (_lastCommand == cmd) {
+           _sendCommand("IDLE");
+        }
+      });
+    }
   }
 
   void _coachLap() {
@@ -278,50 +340,7 @@ class _DashboardPageState extends State<DashboardPage> {
       _coachLaps.add(now - _lastLapTime);
       _lastLapTime = now;
     });
-    _sendCommand("LAP");
-  }
-
-  void _startSync() {
-    _coachStopwatch.stop(); 
-    _coachStopwatch.reset();
-    _logComm("SYNC START (5s Countdown)");
-    _sendCommand("START:5"); 
-    
-    setState(() => _countdown = 5);
-    _countdownTimer?.cancel();
-    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (_countdown > 1) {
-        setState(() => _countdown--);
-      } else {
-        setState(() => _countdown = 0);
-        _countdownTimer?.cancel();
-        _sendCommand("START:0"); 
-        _coachStopwatch.start();
-        _logComm("WORKOUT STARTED!");
-      }
-    });
-  }
-
-  void _resetAll() {
-    setState(() {
-      _coachStopwatch.reset();
-      _coachLaps.clear();
-      _coachLapCount = 0;
-      _coachDistance = 0.0;
-      _lastLapTime = 0;
-      _hrSpots = [];
-      _imuSpots = [];
-      _imuMag = [];
-      _hrX = 0;
-      _laps = 0;
-      _lastLaps = 0;
-      _calculatedSpeed = 0.0;
-      _watchDurationMs = 0;
-      _lastWatchLapTime = 0;
-      _watchLaps.clear();
-      _csvLog = ["Timestamp,Source,HR,Laps,Speed,Duration,Coach_Time"];
-      _commLog.clear();
-    });
+    _sendCommand("LAP:$_coachLapCount");
   }
 
   String _formatTime(int ms) {
@@ -344,14 +363,9 @@ class _DashboardPageState extends State<DashboardPage> {
           ],
         ),
         actions: [
+          IconButton(icon: const Icon(Icons.history), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (c) => const SessionHistoryPage()))),
           IconButton(icon: const Icon(Icons.settings), onPressed: _showPoolSettings),
           IconButton(icon: const Icon(Icons.refresh), onPressed: _resetAll),
-          IconButton(icon: const Icon(Icons.save), onPressed: () async {
-            final dir = await getApplicationDocumentsDirectory();
-            final file = File('${dir.path}/swim_${DateTime.now().millisecondsSinceEpoch}.csv');
-            await file.writeAsString(_csvLog.join("\n"));
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Saved: ${file.path}")));
-          }),
         ],
       ),
       body: Stack(
@@ -367,8 +381,6 @@ class _DashboardPageState extends State<DashboardPage> {
                 const SizedBox(height: 10),
                 _buildCommDebug(),
                 const SizedBox(height: 20),
-                const Divider(color: Colors.white10),
-                const SizedBox(height: 10),
                 _buildChart("HEART RATE (BPM)", _hrSpots, Colors.red, 40, 200),
                 const SizedBox(height: 20),
                 _buildChart("IMU MAGNITUDE (mG)", _imuSpots, Colors.orange, 0, 4000),
@@ -398,14 +410,13 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildSyncStatus() {
     final diff = _lastSyncTime != null ? DateTime.now().difference(_lastSyncTime!).inSeconds : -1;
-    final diagText = "Service UUID: ${SwimBleManager.serviceUuid}\nSupported: $_pluginSupported | Paired: $_pluginPaired | Reachable: $_pluginReachable";
     return Container(
       width: double.infinity, padding: const EdgeInsets.all(8),
-      color: _isConnected ? Colors.blue.withValues(alpha: 0.2) : Colors.red.withValues(alpha: 0.2),
+      color: _isConnected ? Colors.blue.withOpacity(0.2) : Colors.red.withOpacity(0.2),
       child: Column(
         children: [
-          Text(_isConnected ? "CONNECTED (${diff}s ago) | Watch: $_watchVer" : "DISCONNECTED", textAlign: TextAlign.center, style: TextStyle(color: _isConnected ? Colors.blue : Colors.red, fontWeight: FontWeight.bold)),
-          Text(diagText, textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+          Text(_isConnected ? "CONNECTED (${diff}s ago)" : "DISCONNECTED", textAlign: TextAlign.center, style: TextStyle(color: _isConnected ? Colors.blue : Colors.red, fontWeight: FontWeight.bold)),
+          Text("Supported: BLE | Reachable: $_isConnected", textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: Colors.grey)),
         ],
       )
     );
@@ -430,13 +441,9 @@ class _DashboardPageState extends State<DashboardPage> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             _stat("WATCH LAP", "$_laps", "L", Colors.blue),
-            _stat("WATCH DIST", "$_watchDistance", "m", Colors.orange),
+            _stat("WATCH STK", "$_strokes", "S", Colors.orange),
             _stat("WATCH TIME", _formatTime(_watchDurationMs), "T", Colors.grey),
           ],
-        ),
-        const SizedBox(height: 10),
-        Center(
-          child: _stat("CALC SPEED", _calculatedSpeed.toStringAsFixed(2), "m/s", Colors.green),
         ),
       ],
     );
@@ -469,20 +476,12 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildCommDebug() {
     return Container(
-      height: 120, margin: const EdgeInsets.symmetric(horizontal: 20),
+      height: 100, margin: const EdgeInsets.symmetric(horizontal: 20),
       decoration: BoxDecoration(color: Colors.black, border: Border.all(color: Colors.white10)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(width: double.infinity, color: Colors.white10, padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2), child: const Text("COMMUNICATION DEBUG LOG", style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold))),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(5),
-              itemCount: _commLog.length,
-              itemBuilder: (c, i) => Text(_commLog[i], style: const TextStyle(fontFamily: 'monospace', fontSize: 9, color: Colors.greenAccent)),
-            ),
-          ),
-        ],
+      child: ListView.builder(
+        padding: const EdgeInsets.all(5),
+        itemCount: _commLog.length,
+        itemBuilder: (c, i) => Text(_commLog[i], style: const TextStyle(fontFamily: 'monospace', fontSize: 9, color: Colors.greenAccent)),
       ),
     );
   }
@@ -506,63 +505,146 @@ class _DashboardPageState extends State<DashboardPage> {
     final maxLaps = math.max(_coachLaps.length, _watchLaps.length);
     List<Widget> rows = [];
     for (int i = 0; i < maxLaps; i++) {
-      final coachDur = i < _coachLaps.length ? _coachLaps[i] : null;
-      final watchDur = i < _watchLaps.length ? (_watchLaps[i]['dur'] as int) : null;
-      final diff = (coachDur != null && watchDur != null) ? (coachDur - watchDur).abs() : null;
-      rows.add(Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text("L${i + 1}", style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 12)),
-            Text(coachDur != null ? _formatTime(coachDur) : "--", style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
-            Text(watchDur != null ? _formatTime(watchDur) : "--", style: const TextStyle(fontFamily: 'monospace', fontSize: 12, color: Colors.orange)),
-            Text(diff != null ? "${diff}ms" : "", style: TextStyle(fontSize: 10, color: (diff != null && diff > 500) ? Colors.red : Colors.grey)),
-          ],
-        ),
-      ));
+        final coachDur = i < _coachLaps.length ? _coachLaps[i] : null;
+        final watchDur = i < _watchLaps.length ? (_watchLaps[i]['dur'] as int) : null;
+        rows.add(Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("L${i + 1}", style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
+              Text(coachDur != null ? _formatTime(coachDur) : "--"),
+              Text(watchDur != null ? _formatTime(watchDur) : "--", style: const TextStyle(color: Colors.orange)),
+            ],
+        ));
     }
     return rows;
   }
 
   Widget _buildControls() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 30),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _btn("START", Colors.green, _startSync),
-              _btn("PING", Colors.blueGrey, _sendPing),
-              _btn("STOP", Colors.red, () {
-                  if (_coachStopwatch.isRunning) {
-                    _coachLap(); 
-                  }
-                  setState(() => _coachStopwatch.stop());
-                  _sendCommand("STOP");
-               }),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _btn("COACH LAP", Colors.orange, _coachLap),
-              _btn("BURST SYNC", Colors.blue, () => _sendCommand("SYNC")),
-              _btn("SCAN", Colors.purple, _refreshDiagnostics),
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _btn("START", Colors.green, _startSession),
+            _btn("LAP", Colors.orange, _coachLap),
+            _btn("STOP", Colors.red, _stopSession),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _btn("PING", Colors.grey, _sendPing),
+            _btn("SYNC", Colors.blue, () => _sendCommand("SYNC:1")),
+          ],
+        ),
+      ],
     );
   }
 
   Widget _btn(String txt, Color col, VoidCallback? tap) {
-    return ElevatedButton(onPressed: tap, style: ElevatedButton.styleFrom(backgroundColor: col, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15)), child: Text(txt, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)));
+    return ElevatedButton(onPressed: tap, style: ElevatedButton.styleFrom(backgroundColor: col, foregroundColor: Colors.white), child: Text(txt));
   }
 
   Widget _buildCountdownOverlay() {
     return Container(color: Colors.black87, child: Center(child: Text("$_countdown", style: const TextStyle(fontSize: 150, color: Colors.orange, fontWeight: FontWeight.bold))));
+  }
+}
+
+class SessionHistoryPage extends StatefulWidget {
+  const SessionHistoryPage({super.key});
+  @override
+  State<SessionHistoryPage> createState() => _SessionHistoryPageState();
+}
+
+class _SessionHistoryPageState extends State<SessionHistoryPage> {
+  final _dbService = DatabaseService();
+  List<SwimSession> _sessions = [];
+  @override
+  void initState() { super.initState(); _loadSessions(); }
+  Future<void> _loadSessions() async {
+    final sessions = await _dbService.getSessions();
+    setState(() => _sessions = sessions);
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Session History")),
+      body: _sessions.isEmpty 
+        ? const Center(child: Text("No sessions found"))
+        : ListView.builder(
+            itemCount: _sessions.length,
+            itemBuilder: (c, i) {
+              final s = _sessions[i];
+              final date = DateFormat('MMM d, HH:mm').format(DateTime.parse(s.startTime));
+              return ListTile(
+                title: Text("Session #${s.id} - $date"),
+                subtitle: Text("Laps: ${s.laps} | Dur: ${s.durationMs ~/ 1000}s"),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (c) => SessionAnalysisPage(session: s))),
+              );
+            },
+          ),
+    );
+  }
+}
+
+class SessionAnalysisPage extends StatefulWidget {
+  final SwimSession session;
+  const SessionAnalysisPage({super.key, required this.session});
+  @override
+  State<SessionAnalysisPage> createState() => _SessionAnalysisPageState();
+}
+
+class _SessionAnalysisPageState extends State<SessionAnalysisPage> {
+  final _dbService = DatabaseService();
+  List<SessionDataPoint> _hrPoints = [];
+  List<SessionDataPoint> _imuPoints = [];
+  @override
+  void initState() { super.initState(); _loadData(); }
+  Future<void> _loadData() async {
+    final points = await _dbService.getDataPoints(widget.session.id!);
+    setState(() {
+      _hrPoints = points.where((p) => p.type == 'HR').toList();
+      _imuPoints = points.where((p) => p.type == 'IMU').toList();
+    });
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Analysis - #${widget.session.id}")),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Card(
+              margin: const EdgeInsets.all(15),
+              child: Padding(
+                padding: const EdgeInsets.all(15),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _stat("LAPS", "${widget.session.laps}"),
+                    _stat("TIME", "${widget.session.durationMs ~/ 1000}s"),
+                    _stat("DIST", "${(widget.session.laps * widget.session.poolLength).toInt()}m"),
+                  ],
+                ),
+              ),
+            ),
+            _chart("HR (BPM)", _hrPoints.map((p) => FlSpot(p.timestampMs / 1000.0, p.val1)).toList(), Colors.red, 40, 200),
+            _chart("IMU (MAG)", _imuPoints.map((p) => FlSpot(p.timestampMs / 1000.0, math.sqrt(p.val1*p.val1 + p.val2*p.val2 + p.val3*p.val3))).toList(), Colors.orange, 0, 4000),
+          ],
+        ),
+      ),
+    );
+  }
+  Widget _stat(String l, String v) => Column(children: [Text(v, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)), Text(l, style: const TextStyle(fontSize: 10))]);
+  Widget _chart(String t, List<FlSpot> s, Color c, double min, double max) {
+    return Column(children: [
+      Text(t, style: const TextStyle(fontWeight: FontWeight.bold)),
+      Container(height: 200, padding: const EdgeInsets.all(20), child: LineChart(LineChartData(
+        minY: min, maxY: max,
+        lineBarsData: [LineChartBarData(spots: s, color: c, isCurved: true, dotData: const FlDotData(show: false))],
+      ))),
+    ]);
   }
 }

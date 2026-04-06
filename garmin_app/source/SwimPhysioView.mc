@@ -41,20 +41,16 @@ class SwimPhysioView extends WatchUi.View {
         // --- 1. TIMER (TOP - FONT_SMALL) ---
         var durMs = 0;
         var laps = 0;
-        var dist = 0;
         
         if (app.session != null) {
             // Live tracking
             durMs = (actInfo != null && actInfo.timerTime != null) ? actInfo.timerTime : 0;
             var nativeLaps = (actInfo != null && actInfo has :elapsedLaps && actInfo.elapsedLaps != null) ? actInfo.elapsedLaps : 0;
             laps = (nativeLaps > 0) ? nativeLaps : app.manualLaps;
-            var nativeDist = (actInfo != null && actInfo has :elapsedDistance && actInfo.elapsedDistance != null) ? actInfo.elapsedDistance : 0;
-            dist = (nativeDist > 0) ? nativeDist.toNumber() : (laps * 25);
         } else if (app.finalDur > 0) {
             // Frozen tracking
             durMs = app.finalDur;
             laps = app.finalLaps;
-            dist = app.finalDist;
         }
 
         var minutes = durMs / 60000;
@@ -84,7 +80,7 @@ class SwimPhysioView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, labY, Graphics.FONT_XTINY, "BPM", Graphics.TEXT_JUSTIFY_CENTER);
 
-        // --- 4. DATA BAR (LAPS | DIST) ---
+        // --- 4. DATA BAR (LAPS | STROKES) ---
         var dataY = h / 2 - 5;
         var dataLabY = dataY + valH - 5;
         
@@ -94,12 +90,11 @@ class SwimPhysioView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 4 + 10, dataLabY, Graphics.FONT_XTINY, "LAPS", Graphics.TEXT_JUSTIFY_CENTER);
 
-        // DIST (Right-ish)
+        // STROKES (Right-ish)
         dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
-        var distInt = (dist instanceof Lang.Float || dist instanceof Lang.Double) ? dist.toNumber() : dist;
-        dc.drawText(3 * w / 4 - 10, dataY, valFont, distInt.format("%d"), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(3 * w / 4 - 10, dataY, valFont, app.algoStrokes.toString(), Graphics.TEXT_JUSTIFY_CENTER);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(3 * w / 4 - 10, dataLabY, Graphics.FONT_XTINY, "DIST m", Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(3 * w / 4 - 10, dataLabY, Graphics.FONT_XTINY, "STROKES", Graphics.TEXT_JUSTIFY_CENTER);
         
         // --- 5. SYNC STATUS ---
         var settings = System.getDeviceSettings();

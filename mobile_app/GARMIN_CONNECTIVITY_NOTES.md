@@ -1,6 +1,7 @@
-# Garmin ConnectIQ Connectivity Troubleshooting & Fixes
+# Garmin ConnectIQ Connectivity Troubleshooting & Fixes (Historical Context)
 
-This document serves as a persistent record of the debugging process, identified bugs in the Garmin SDK / Flutter plugin, and the fixes applied to the `SwimPhysio` project.
+> [!NOTE]
+> **Architecture Transition:** This project transitioned from the official Garmin ConnectIQ "Mailbox" SDK (`watch_connectivity_garmin`) to a custom **BLE GATT Server/Client** architecture using `ble_peripheral`. The notes below document the debugging and fixes applied during the ConnectIQ SDK phase and remain for historical/troubleshooting reference. The current protocol is documented in [PROTOCOL.md](../../PROTOCOL.md).
 
 ## The Problem
 The Flutter mobile app was failing to communicate with the Garmin watch. The UI initially showed `Disconnected (Supported: false | Paired: false | Reachable: false)`, and tapping `PING` or `START` in the Flutter app resulted in no data reaching the Physical Garmin watch, despite the watch receiving exactly ONE ping initially upon first setup before permanently dying. 

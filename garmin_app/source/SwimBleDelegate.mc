@@ -16,21 +16,27 @@ class SwimBleDelegate extends BluetoothLowEnergy.BleDelegate {
     public var isReady as Lang.Boolean = false; 
     public var isBleBusy as Lang.Boolean = false;
     
-    // Cached handles to prevent repetitive lookups
     private var charRxObj as BluetoothLowEnergy.Characteristic or Null = null;
     private var charTxObj as BluetoothLowEnergy.Characteristic or Null = null;
 
     private var lastOpTime as Lang.Number = 0;
-    private const COOLDOWN_MS = 250; 
+    private const COOLDOWN_MS = 20; 
     
-    private var pendingWrite as Lang.String or Null = null;
+    public const MAX_QUEUE = 32;
+    public var queueCount = 0;
+    private var writeQueue as Array<String>;
+    private var queueIdx = 0;
+
     private var discoveryTimer as Timer.Timer or Null = null;
+    private var isPollingNext as Lang.Boolean = true;
+    private var forcePoll as Lang.Boolean = false;
 
     function initialize() {
         BluetoothLowEnergy.BleDelegate.initialize();
         PROFILE_SERVICE = BluetoothLowEnergy.stringToUuid("b4532aff-e39a-217b-649d-ca658bc23106");
         CHAR_RX = BluetoothLowEnergy.stringToUuid("b4532aff-e39a-217b-649d-ca658bc23107");
         CHAR_TX = BluetoothLowEnergy.stringToUuid("b4532aff-e39a-217b-649d-ca658bc23108");
+        writeQueue = new [MAX_QUEUE] as Array<String>;
         setupProfile();
         startScanning();
     }
@@ -98,6 +104,7 @@ class SwimBleDelegate extends BluetoothLowEnergy.BleDelegate {
             isBleBusy = false;
             charRxObj = null;
             charTxObj = null;
+            queueCount = 0; queueIdx = 0;
             if (discoveryTimer != null) { discoveryTimer.stop(); discoveryTimer = null; }
             startScanning(); 
         }
@@ -111,7 +118,6 @@ class SwimBleDelegate extends BluetoothLowEnergy.BleDelegate {
             var charTx = service.getCharacteristic(CHAR_TX);
             var charRx = service.getCharacteristic(CHAR_RX);
             if (charTx != null && charRx != null) {
-                // CACHE HANDLES HERE
                 charRxObj = charRx;
                 charTxObj = charTx;
                 isReady = true;
@@ -128,24 +134,43 @@ class SwimBleDelegate extends BluetoothLowEnergy.BleDelegate {
         }
     }
 
-    public function enqueuePoll() as Void { }
+    public function enqueuePoll() as Void { 
+        forcePoll = true;
+        if (System has :println) { System.println("BLE: Force Poll Queued"); }
+    }
 
     public function enqueueWrite(payload as Lang.String) as Void {
-        pendingWrite = payload;
+        if (queueCount < MAX_QUEUE) {
+            var writePos = (queueIdx + queueCount) % MAX_QUEUE;
+            writeQueue[writePos] = payload;
+            queueCount++;
+        }
     }
 
     public function processCommunication() as Void {
-        if (!isReady || charTxObj == null) { return; }
+        if (!isReady) { return; }
         var now = System.getTimer();
         if (now - lastOpTime < COOLDOWN_MS) { return; }
         if (isBleBusy && now - lastOpTime > 3000) { isBleBusy = false; }
         if (isBleBusy) { return; }
 
-        if (pendingWrite != null) {
-            executeWrite(pendingWrite as String);
-            pendingWrite = null;
-        } else {
+        if (System has :println) { System.println("BLE: Cycle Count=" + queueCount); }
+
+        // Priority Logic: Alternating or Forced
+        if (forcePoll) {
+            forcePoll = false;
             executePoll();
+        } else if (isPollingNext || queueCount == 0) {
+            isPollingNext = false; // Next time, try to send data
+            executePoll();
+        } else if (queueCount > 0) {
+            isPollingNext = true;  // Next time, try to poll
+            var payload = writeQueue[queueIdx];
+            if (payload != null) {
+                executeWrite(payload);
+                queueIdx = (queueIdx + 1) % MAX_QUEUE;
+                queueCount--;
+            }
         }
     }
 
@@ -154,6 +179,7 @@ class SwimBleDelegate extends BluetoothLowEnergy.BleDelegate {
         try {
             isBleBusy = true;
             lastOpTime = System.getTimer();
+            if (System has :println) { System.println("BLE: Poll Sent"); }
             charTxObj.requestRead();
         } catch(e) {
             isBleBusy = false;
@@ -171,8 +197,11 @@ class SwimBleDelegate extends BluetoothLowEnergy.BleDelegate {
             }
             isBleBusy = true;
             lastOpTime = System.getTimer();
-            charRxObj.requestWrite(bytes as ByteArray, {:writeType => 1 as BluetoothLowEnergy.WriteType});
+            if (System has :println) { System.println("BLE: Write Triggered (Size=" + size + ")"); }
+            // Using WITH_RESPONSE for guaranteed callback delivery
+            charRxObj.requestWrite(bytes as ByteArray, {:writeType => BluetoothLowEnergy.WRITE_TYPE_WITH_RESPONSE});
         } catch (e) {
+            if (System has :println) { System.println("BLE: Write Error"); }
             isBleBusy = false;
         }
     }
@@ -180,16 +209,19 @@ class SwimBleDelegate extends BluetoothLowEnergy.BleDelegate {
     function onCharacteristicWrite(characteristic as BluetoothLowEnergy.Characteristic, status as BluetoothLowEnergy.Status) as Void {
         isBleBusy = false;
         lastOpTime = System.getTimer();
+        if (System has :println) { System.println("BLE: Write Status=" + status); }
     }
 
     function onCharacteristicRead(characteristic as BluetoothLowEnergy.Characteristic, status as BluetoothLowEnergy.Status, value as Lang.ByteArray) as Void {
         isBleBusy = false;
         lastOpTime = System.getTimer();
+        if (System has :println) { System.println("BLE: Read Status=" + status); }
         if (status == BluetoothLowEnergy.STATUS_SUCCESS && value != null && value.size() > 0) {
             var cmd = "";
             for( var i=0; i < value.size(); i++ ) {
                 cmd += value[i].toChar();
             }
+            if (System has :println) { System.println("BLE: Cmd=" + cmd); }
             var app = Application.getApp();
             if (app != null && app has :processBleCommand) {
                 app.processBleCommand(cmd);

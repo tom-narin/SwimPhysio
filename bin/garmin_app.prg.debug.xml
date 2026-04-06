@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="D:\_sb\SwimPhysio\garmin_app\manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="1" lineNum="284" parent="globals/GlobalCommsListener" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\bin\\gen\\006-B4432-00\\source\\Rez.mcgen" id="2" lineNum="7" parent="globals/Rez" pc="268435472" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="3" lineNum="13" parent="globals/SwimPhysioApp" pc="268435492" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="3" lineNum="29" parent="globals/SwimPhysioApp" pc="268435503" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="3" lineNum="30" parent="globals/SwimPhysioApp" pc="268435512" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="3" lineNum="31" parent="globals/SwimPhysioApp" pc="268435521" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="3" lineNum="32" parent="globals/SwimPhysioApp" pc="268435530" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="4" lineNum="8" parent="globals/SwimPhysioDebugView" pc="268435540" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="5" lineNum="5" parent="globals/SwimPhysioDelegate" pc="268435552" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="6" lineNum="9" parent="globals/SwimPhysioIMUView" pc="268435564" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="7" lineNum="11" parent="globals/SwimPhysioView" pc="268435576" symbol="&lt;init&gt;"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="10" lineNum="285" parent="globals/GlobalCommsListener" pc="268435588" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="10" lineNum="285" parent="globals/GlobalCommsListener" pc="268435590" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="11" lineNum="85" parent="globals/SwimPhysioApp" pc="268435607" symbol="processSample"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="11" lineNum="86" parent="globals/SwimPhysioApp" pc="268435610" symbol="processSample"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="11" lineNum="87" parent="globals/SwimPhysioApp" pc="268435622" symbol="processSample"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="11" lineNum="88" parent="globals/SwimPhysioApp" pc="268435633" symbol="processSample"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="11" lineNum="89" parent="globals/SwimPhysioApp" pc="268435650" symbol="processSample"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="11" lineNum="90" parent="globals/SwimPhysioApp" pc="268435665" symbol="processSample"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="11" lineNum="91" parent="globals/SwimPhysioApp" pc="268435674" symbol="processSample"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="11" lineNum="94" parent="globals/SwimPhysioApp" pc="268435688" symbol="processSample"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="12" lineNum="279" parent="globals/SwimPhysioApp" pc="268435697" symbol="getInitialView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="12" lineNum="280" parent="globals/SwimPhysioApp" pc="268435699" symbol="getInitialView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="13" lineNum="273" parent="globals/SwimPhysioApp" pc="268435746" symbol="vibrate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="13" lineNum="274" parent="globals/SwimPhysioApp" pc="268435748" symbol="vibrate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="13" lineNum="275" parent="globals/SwimPhysioApp" pc="268435763" symbol="vibrate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="160" parent="globals/SwimPhysioApp" pc="268435813" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="161" parent="globals/SwimPhysioApp" pc="268435816" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="162" parent="globals/SwimPhysioApp" pc="268435831" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="163" parent="globals/SwimPhysioApp" pc="268435848" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="164" parent="globals/SwimPhysioApp" pc="268435854" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="165" parent="globals/SwimPhysioApp" pc="268435869" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="166" parent="globals/SwimPhysioApp" pc="268435887" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="166" parent="globals/SwimPhysioApp" pc="268435896" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="167" parent="globals/SwimPhysioApp" pc="268435909" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="168" parent="globals/SwimPhysioApp" pc="268435927" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="169" parent="globals/SwimPhysioApp" pc="268435937" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="170" parent="globals/SwimPhysioApp" pc="268435955" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="171" parent="globals/SwimPhysioApp" pc="268435978" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="172" parent="globals/SwimPhysioApp" pc="268435990" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="173" parent="globals/SwimPhysioApp" pc="268436005" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="175" parent="globals/SwimPhysioApp" pc="268436024" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="176" parent="globals/SwimPhysioApp" pc="268436042" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="14" lineNum="180" parent="globals/SwimPhysioApp" pc="268436058" symbol="processCommand"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="15" lineNum="152" parent="globals/SwimPhysioApp" pc="268436070" symbol="onWebResponse"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="15" lineNum="153" parent="globals/SwimPhysioApp" pc="268436072" symbol="onWebResponse"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="16" lineNum="38" parent="globals/SwimPhysioApp" pc="268436094" symbol="onStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="16" lineNum="39" parent="globals/SwimPhysioApp" pc="268436096" symbol="onStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="16" lineNum="40" parent="globals/SwimPhysioApp" pc="268436121" symbol="onStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="16" lineNum="41" parent="globals/SwimPhysioApp" pc="268436128" symbol="onStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="17" lineNum="262" parent="globals/SwimPhysioApp" pc="268436136" symbol="previousView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="17" lineNum="263" parent="globals/SwimPhysioApp" pc="268436138" symbol="previousView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="17" lineNum="264" parent="globals/SwimPhysioApp" pc="268436156" symbol="previousView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="18" lineNum="212" parent="globals/SwimPhysioApp" pc="268436203" symbol="startCountdown"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="18" lineNum="213" parent="globals/SwimPhysioApp" pc="268436205" symbol="startCountdown"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="18" lineNum="214" parent="globals/SwimPhysioApp" pc="268436214" symbol="startCountdown"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="18" lineNum="215" parent="globals/SwimPhysioApp" pc="268436243" symbol="startCountdown"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="18" lineNum="216" parent="globals/SwimPhysioApp" pc="268436274" symbol="startCountdown"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="19" lineNum="98" parent="globals/SwimPhysioApp" pc="268436288" symbol="addToBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="19" lineNum="99" parent="globals/SwimPhysioApp" pc="268436290" symbol="addToBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="19" lineNum="100" parent="globals/SwimPhysioApp" pc="268436313" symbol="addToBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="19" lineNum="101" parent="globals/SwimPhysioApp" pc="268436364" symbol="addToBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="19" lineNum="102" parent="globals/SwimPhysioApp" pc="268436382" symbol="addToBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="219" parent="globals/SwimPhysioApp" pc="268436404" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="220" parent="globals/SwimPhysioApp" pc="268436406" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="221" parent="globals/SwimPhysioApp" pc="268436416" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="222" parent="globals/SwimPhysioApp" pc="268436431" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="225" parent="globals/SwimPhysioApp" pc="268436447" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="226" parent="globals/SwimPhysioApp" pc="268436457" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="227" parent="globals/SwimPhysioApp" pc="268436466" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="228" parent="globals/SwimPhysioApp" pc="268436478" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="230" parent="globals/SwimPhysioApp" pc="268436489" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="20" lineNum="232" parent="globals/SwimPhysioApp" pc="268436499" symbol="onCountdownStep"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="56" parent="globals/SwimPhysioApp" pc="268436511" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="57" parent="globals/SwimPhysioApp" pc="268436514" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="58" parent="globals/SwimPhysioApp" pc="268436536" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="59" parent="globals/SwimPhysioApp" pc="268436545" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="60" parent="globals/SwimPhysioApp" pc="268436553" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="61" parent="globals/SwimPhysioApp" pc="268436561" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="63" parent="globals/SwimPhysioApp" pc="268436569" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="64" parent="globals/SwimPhysioApp" pc="268436585" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="65" parent="globals/SwimPhysioApp" pc="268436592" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="66" parent="globals/SwimPhysioApp" pc="268436599" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="68" parent="globals/SwimPhysioApp" pc="268436606" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="69" parent="globals/SwimPhysioApp" pc="268436637" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="71" parent="globals/SwimPhysioApp" pc="268436648" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="72" parent="globals/SwimPhysioApp" pc="268436671" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="73" parent="globals/SwimPhysioApp" pc="268436687" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="74" parent="globals/SwimPhysioApp" pc="268436703" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="75" parent="globals/SwimPhysioApp" pc="268436719" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="76" parent="globals/SwimPhysioApp" pc="268436737" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="77" parent="globals/SwimPhysioApp" pc="268436752" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="21" lineNum="78" parent="globals/SwimPhysioApp" pc="268436767" symbol="onSensorData"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="22" lineNum="267" parent="globals/SwimPhysioApp" pc="268436802" symbol="getView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="22" lineNum="268" parent="globals/SwimPhysioApp" pc="268436804" symbol="getView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="22" lineNum="268" parent="globals/SwimPhysioApp" pc="268436811" symbol="getView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="22" lineNum="269" parent="globals/SwimPhysioApp" pc="268436833" symbol="getView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="22" lineNum="269" parent="globals/SwimPhysioApp" pc="268436841" symbol="getView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="22" lineNum="270" parent="globals/SwimPhysioApp" pc="268436863" symbol="getView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="23" lineNum="113" parent="globals/SwimPhysioApp" pc="268436883" symbol="onStop"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="23" lineNum="114" parent="globals/SwimPhysioApp" pc="268436885" symbol="onStop"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="117" parent="globals/SwimPhysioApp" pc="268436893" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="118" parent="globals/SwimPhysioApp" pc="268436896" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="119" parent="globals/SwimPhysioApp" pc="268436905" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="120" parent="globals/SwimPhysioApp" pc="268436917" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="121" parent="globals/SwimPhysioApp" pc="268436924" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="122" parent="globals/SwimPhysioApp" pc="268436952" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="125" parent="globals/SwimPhysioApp" pc="268436964" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="131" parent="globals/SwimPhysioApp" pc="268437029" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="132" parent="globals/SwimPhysioApp" pc="268437041" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="133" parent="globals/SwimPhysioApp" pc="268437053" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="135" parent="globals/SwimPhysioApp" pc="268437061" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="136" parent="globals/SwimPhysioApp" pc="268437085" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="137" parent="globals/SwimPhysioApp" pc="268437096" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="24" lineNum="139" parent="globals/SwimPhysioApp" pc="268437113" symbol="stopRecording"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="25" lineNum="257" parent="globals/SwimPhysioApp" pc="268437125" symbol="nextView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="25" lineNum="258" parent="globals/SwimPhysioApp" pc="268437127" symbol="nextView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="25" lineNum="259" parent="globals/SwimPhysioApp" pc="268437145" symbol="nextView"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="26" lineNum="44" parent="globals/SwimPhysioApp" pc="268437192" symbol="setupSensors"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="26" lineNum="46" parent="globals/SwimPhysioApp" pc="268437195" symbol="setupSensors"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="26" lineNum="47" parent="globals/SwimPhysioApp" pc="268437210" symbol="setupSensors"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="26" lineNum="51" parent="globals/SwimPhysioApp" pc="268437276" symbol="setupSensors"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="26" lineNum="52" parent="globals/SwimPhysioApp" pc="268437280" symbol="setupSensors"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="27" lineNum="156" parent="globals/SwimPhysioApp" pc="268437311" symbol="onAppMessage"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="27" lineNum="157" parent="globals/SwimPhysioApp" pc="268437313" symbol="onAppMessage"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="183" parent="globals/SwimPhysioApp" pc="268437329" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="184" parent="globals/SwimPhysioApp" pc="268437332" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="185" parent="globals/SwimPhysioApp" pc="268437348" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="186" parent="globals/SwimPhysioApp" pc="268437352" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="187" parent="globals/SwimPhysioApp" pc="268437372" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="188" parent="globals/SwimPhysioApp" pc="268437379" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="188" parent="globals/SwimPhysioApp" pc="268437396" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="189" parent="globals/SwimPhysioApp" pc="268437412" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="196" parent="globals/SwimPhysioApp" pc="268437474" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="197" parent="globals/SwimPhysioApp" pc="268437490" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="198" parent="globals/SwimPhysioApp" pc="268437494" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="199" parent="globals/SwimPhysioApp" pc="268437514" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="200" parent="globals/SwimPhysioApp" pc="268437521" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="200" parent="globals/SwimPhysioApp" pc="268437538" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="201" parent="globals/SwimPhysioApp" pc="268437554" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="28" lineNum="209" parent="globals/SwimPhysioApp" pc="268437662" symbol="transmitBuffer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="29" lineNum="107" parent="globals/SwimPhysioApp" pc="268437687" symbol="setupCommunications"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="29" lineNum="108" parent="globals/SwimPhysioApp" pc="268437689" symbol="setupCommunications"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="29" lineNum="109" parent="globals/SwimPhysioApp" pc="268437704" symbol="setupCommunications"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="235" parent="globals/SwimPhysioApp" pc="268437734" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="237" parent="globals/SwimPhysioApp" pc="268437737" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="242" parent="globals/SwimPhysioApp" pc="268437788" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="243" parent="globals/SwimPhysioApp" pc="268437800" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="244" parent="globals/SwimPhysioApp" pc="268437808" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="245" parent="globals/SwimPhysioApp" pc="268437816" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="246" parent="globals/SwimPhysioApp" pc="268437825" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="247" parent="globals/SwimPhysioApp" pc="268437834" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="248" parent="globals/SwimPhysioApp" pc="268437843" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="249" parent="globals/SwimPhysioApp" pc="268437852" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="250" parent="globals/SwimPhysioApp" pc="268437866" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="251" parent="globals/SwimPhysioApp" pc="268437896" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="252" parent="globals/SwimPhysioApp" pc="268437900" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="30" lineNum="254" parent="globals/SwimPhysioApp" pc="268437930" symbol="executeStart"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="31" lineNum="142" parent="globals/SwimPhysioApp" pc="268437942" symbol="sendCloudSync"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="31" lineNum="143" parent="globals/SwimPhysioApp" pc="268437945" symbol="sendCloudSync"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="31" lineNum="144" parent="globals/SwimPhysioApp" pc="268437952" symbol="sendCloudSync"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="31" lineNum="149" parent="globals/SwimPhysioApp" pc="268437985" symbol="sendCloudSync"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="32" lineNum="34" parent="globals/SwimPhysioApp" pc="268438018" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioApp.mc" id="32" lineNum="35" parent="globals/SwimPhysioApp" pc="268438020" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="33" lineNum="16" parent="globals/SwimPhysioDebugView" pc="268438033" symbol="onShow"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="33" lineNum="17" parent="globals/SwimPhysioDebugView" pc="268438035" symbol="onShow"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="34" lineNum="11" parent="globals/SwimPhysioDebugView" pc="268438067" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="34" lineNum="12" parent="globals/SwimPhysioDebugView" pc="268438069" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="34" lineNum="13" parent="globals/SwimPhysioDebugView" pc="268438081" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="35" lineNum="20" parent="globals/SwimPhysioDebugView" pc="268438111" symbol="onHide"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="35" lineNum="21" parent="globals/SwimPhysioDebugView" pc="268438113" symbol="onHide"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="28" parent="globals/SwimPhysioDebugView" pc="268438126" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="29" parent="globals/SwimPhysioDebugView" pc="268438129" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="30" parent="globals/SwimPhysioDebugView" pc="268438141" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="32" parent="globals/SwimPhysioDebugView" pc="268438149" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="33" parent="globals/SwimPhysioDebugView" pc="268438158" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="34" parent="globals/SwimPhysioDebugView" pc="268438170" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="35" parent="globals/SwimPhysioDebugView" pc="268438182" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="37" parent="globals/SwimPhysioDebugView" pc="268438194" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="38" parent="globals/SwimPhysioDebugView" pc="268438211" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="39" parent="globals/SwimPhysioDebugView" pc="268438214" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="40" parent="globals/SwimPhysioDebugView" pc="268438230" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="43" parent="globals/SwimPhysioDebugView" pc="268438234" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="44" parent="globals/SwimPhysioDebugView" pc="268438251" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="45" parent="globals/SwimPhysioDebugView" pc="268438277" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="47" parent="globals/SwimPhysioDebugView" pc="268438287" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="48" parent="globals/SwimPhysioDebugView" pc="268438304" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="49" parent="globals/SwimPhysioDebugView" pc="268438350" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="50" parent="globals/SwimPhysioDebugView" pc="268438357" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="51" parent="globals/SwimPhysioDebugView" pc="268438387" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="52" parent="globals/SwimPhysioDebugView" pc="268438394" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="53" parent="globals/SwimPhysioDebugView" pc="268438441" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="56" parent="globals/SwimPhysioDebugView" pc="268438451" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="57" parent="globals/SwimPhysioDebugView" pc="268438468" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="58" parent="globals/SwimPhysioDebugView" pc="268438494" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="60" parent="globals/SwimPhysioDebugView" pc="268438504" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="61" parent="globals/SwimPhysioDebugView" pc="268438521" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="62" parent="globals/SwimPhysioDebugView" pc="268438527" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="63" parent="globals/SwimPhysioDebugView" pc="268438562" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="64" parent="globals/SwimPhysioDebugView" pc="268438597" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="66" parent="globals/SwimPhysioDebugView" pc="268438632" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="67" parent="globals/SwimPhysioDebugView" pc="268438676" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="68" parent="globals/SwimPhysioDebugView" pc="268438683" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="69" parent="globals/SwimPhysioDebugView" pc="268438709" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="70" parent="globals/SwimPhysioDebugView" pc="268438716" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="71" parent="globals/SwimPhysioDebugView" pc="268438742" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="72" parent="globals/SwimPhysioDebugView" pc="268438749" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="73" parent="globals/SwimPhysioDebugView" pc="268438779" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="74" parent="globals/SwimPhysioDebugView" pc="268438786" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="36" lineNum="76" parent="globals/SwimPhysioDebugView" pc="268438822" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="37" lineNum="24" parent="globals/SwimPhysioDebugView" pc="268438849" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDebugView.mc" id="37" lineNum="25" parent="globals/SwimPhysioDebugView" pc="268438851" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="38" lineNum="24" parent="globals/SwimPhysioDelegate" pc="268438863" symbol="onBack"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="38" lineNum="25" parent="globals/SwimPhysioDelegate" pc="268438865" symbol="onBack"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="38" lineNum="26" parent="globals/SwimPhysioDelegate" pc="268438898" symbol="onBack"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="38" lineNum="27" parent="globals/SwimPhysioDelegate" pc="268438915" symbol="onBack"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="38" lineNum="28" parent="globals/SwimPhysioDelegate" pc="268438933" symbol="onBack"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="38" lineNum="30" parent="globals/SwimPhysioDelegate" pc="268438938" symbol="onBack"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="39" lineNum="39" parent="globals/SwimPhysioDelegate" pc="268438940" symbol="onPreviousPage"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="39" lineNum="40" parent="globals/SwimPhysioDelegate" pc="268438942" symbol="onPreviousPage"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="39" lineNum="41" parent="globals/SwimPhysioDelegate" pc="268438954" symbol="onPreviousPage"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="40" lineNum="8" parent="globals/SwimPhysioDelegate" pc="268438956" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="40" lineNum="9" parent="globals/SwimPhysioDelegate" pc="268438958" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="40" lineNum="10" parent="globals/SwimPhysioDelegate" pc="268438970" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="41" lineNum="14" parent="globals/SwimPhysioDelegate" pc="268438988" symbol="onSelect"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="41" lineNum="15" parent="globals/SwimPhysioDelegate" pc="268438990" symbol="onSelect"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="41" lineNum="16" parent="globals/SwimPhysioDelegate" pc="268439004" symbol="onSelect"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="41" lineNum="18" parent="globals/SwimPhysioDelegate" pc="268439019" symbol="onSelect"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="41" lineNum="20" parent="globals/SwimPhysioDelegate" pc="268439031" symbol="onSelect"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="42" lineNum="34" parent="globals/SwimPhysioDelegate" pc="268439033" symbol="onNextPage"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="42" lineNum="35" parent="globals/SwimPhysioDelegate" pc="268439035" symbol="onNextPage"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioDelegate.mc" id="42" lineNum="36" parent="globals/SwimPhysioDelegate" pc="268439047" symbol="onNextPage"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="43" lineNum="17" parent="globals/SwimPhysioIMUView" pc="268439049" symbol="onShow"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="43" lineNum="18" parent="globals/SwimPhysioIMUView" pc="268439051" symbol="onShow"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="44" lineNum="12" parent="globals/SwimPhysioIMUView" pc="268439082" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="44" lineNum="13" parent="globals/SwimPhysioIMUView" pc="268439084" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="44" lineNum="14" parent="globals/SwimPhysioIMUView" pc="268439096" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="45" lineNum="21" parent="globals/SwimPhysioIMUView" pc="268439126" symbol="onHide"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="45" lineNum="22" parent="globals/SwimPhysioIMUView" pc="268439128" symbol="onHide"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="29" parent="globals/SwimPhysioIMUView" pc="268439141" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="30" parent="globals/SwimPhysioIMUView" pc="268439144" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="31" parent="globals/SwimPhysioIMUView" pc="268439156" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="33" parent="globals/SwimPhysioIMUView" pc="268439164" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="34" parent="globals/SwimPhysioIMUView" pc="268439173" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="35" parent="globals/SwimPhysioIMUView" pc="268439182" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="37" parent="globals/SwimPhysioIMUView" pc="268439194" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="38" parent="globals/SwimPhysioIMUView" pc="268439211" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="39" parent="globals/SwimPhysioIMUView" pc="268439215" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="40" parent="globals/SwimPhysioIMUView" pc="268439218" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="41" parent="globals/SwimPhysioIMUView" pc="268439231" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="43" parent="globals/SwimPhysioIMUView" pc="268439235" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="44" parent="globals/SwimPhysioIMUView" pc="268439252" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="47" parent="globals/SwimPhysioIMUView" pc="268439278" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="48" parent="globals/SwimPhysioIMUView" pc="268439290" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="49" parent="globals/SwimPhysioIMUView" pc="268439299" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="50" parent="globals/SwimPhysioIMUView" pc="268439315" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="53" parent="globals/SwimPhysioIMUView" pc="268439343" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="55" parent="globals/SwimPhysioIMUView" pc="268439353" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="56" parent="globals/SwimPhysioIMUView" pc="268439370" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="57" parent="globals/SwimPhysioIMUView" pc="268439387" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="58" parent="globals/SwimPhysioIMUView" pc="268439396" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="59" parent="globals/SwimPhysioIMUView" pc="268439419" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="60" parent="globals/SwimPhysioIMUView" pc="268439426" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="61" parent="globals/SwimPhysioIMUView" pc="268439490" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="63" parent="globals/SwimPhysioIMUView" pc="268439503" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="64" parent="globals/SwimPhysioIMUView" pc="268439529" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="67" parent="globals/SwimPhysioIMUView" pc="268439539" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="68" parent="globals/SwimPhysioIMUView" pc="268439561" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="69" parent="globals/SwimPhysioIMUView" pc="268439570" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="70" parent="globals/SwimPhysioIMUView" pc="268439593" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="71" parent="globals/SwimPhysioIMUView" pc="268439600" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="73" parent="globals/SwimPhysioIMUView" pc="268439667" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="76" parent="globals/SwimPhysioIMUView" pc="268439693" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="46" lineNum="77" parent="globals/SwimPhysioIMUView" pc="268439709" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="47" lineNum="25" parent="globals/SwimPhysioIMUView" pc="268439756" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioIMUView.mc" id="47" lineNum="26" parent="globals/SwimPhysioIMUView" pc="268439758" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="48" lineNum="21" parent="globals/SwimPhysioView" pc="268439770" symbol="onShow"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="48" lineNum="22" parent="globals/SwimPhysioView" pc="268439772" symbol="onShow"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="49" lineNum="16" parent="globals/SwimPhysioView" pc="268439804" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="49" lineNum="17" parent="globals/SwimPhysioView" pc="268439806" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="49" lineNum="18" parent="globals/SwimPhysioView" pc="268439818" symbol="initialize"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="50" lineNum="118" parent="globals/SwimPhysioView" pc="268439848" symbol="onHide"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="50" lineNum="119" parent="globals/SwimPhysioView" pc="268439850" symbol="onHide"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="25" parent="globals/SwimPhysioView" pc="268439863" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="26" parent="globals/SwimPhysioView" pc="268439866" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="27" parent="globals/SwimPhysioView" pc="268439875" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="28" parent="globals/SwimPhysioView" pc="268439884" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="29" parent="globals/SwimPhysioView" pc="268439896" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="31" parent="globals/SwimPhysioView" pc="268439904" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="32" parent="globals/SwimPhysioView" pc="268439916" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="33" parent="globals/SwimPhysioView" pc="268439928" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="34" parent="globals/SwimPhysioView" pc="268439940" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="34" parent="globals/SwimPhysioView" pc="268439957" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="37" parent="globals/SwimPhysioView" pc="268439974" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="38" parent="globals/SwimPhysioView" pc="268439990" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="41" parent="globals/SwimPhysioView" pc="268440018" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="42" parent="globals/SwimPhysioView" pc="268440021" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="43" parent="globals/SwimPhysioView" pc="268440038" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="45" parent="globals/SwimPhysioView" pc="268440050" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="46" parent="globals/SwimPhysioView" pc="268440059" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="47" parent="globals/SwimPhysioView" pc="268440070" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="48" parent="globals/SwimPhysioView" pc="268440080" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="50" parent="globals/SwimPhysioView" pc="268440138" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="51" parent="globals/SwimPhysioView" pc="268440155" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="54" parent="globals/SwimPhysioView" pc="268440178" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="55" parent="globals/SwimPhysioView" pc="268440191" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="56" parent="globals/SwimPhysioView" pc="268440208" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="59" parent="globals/SwimPhysioView" pc="268440244" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="60" parent="globals/SwimPhysioView" pc="268440256" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="61" parent="globals/SwimPhysioView" pc="268440260" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="63" parent="globals/SwimPhysioView" pc="268440273" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="64" parent="globals/SwimPhysioView" pc="268440283" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="66" parent="globals/SwimPhysioView" pc="268440293" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="67" parent="globals/SwimPhysioView" pc="268440310" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="68" parent="globals/SwimPhysioView" pc="268440345" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="69" parent="globals/SwimPhysioView" pc="268440362" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="72" parent="globals/SwimPhysioView" pc="268440390" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="73" parent="globals/SwimPhysioView" pc="268440436" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="74" parent="globals/SwimPhysioView" pc="268440452" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="75" parent="globals/SwimPhysioView" pc="268440483" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="76" parent="globals/SwimPhysioView" pc="268440500" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="79" parent="globals/SwimPhysioView" pc="268440528" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="80" parent="globals/SwimPhysioView" pc="268440545" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="81" parent="globals/SwimPhysioView" pc="268440574" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="84" parent="globals/SwimPhysioView" pc="268440621" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="85" parent="globals/SwimPhysioView" pc="268440632" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="86" parent="globals/SwimPhysioView" pc="268440644" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="87" parent="globals/SwimPhysioView" pc="268440660" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="51" lineNum="88" parent="globals/SwimPhysioView" pc="268440677" symbol="onUpdate"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="92" parent="globals/SwimPhysioView" pc="268440720" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="93" parent="globals/SwimPhysioView" pc="268440723" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="94" parent="globals/SwimPhysioView" pc="268440735" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="95" parent="globals/SwimPhysioView" pc="268440747" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="97" parent="globals/SwimPhysioView" pc="268440759" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="98" parent="globals/SwimPhysioView" pc="268440789" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="99" parent="globals/SwimPhysioView" pc="268440819" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="100" parent="globals/SwimPhysioView" pc="268440865" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="103" parent="globals/SwimPhysioView" pc="268440911" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="106" parent="globals/SwimPhysioView" pc="268440929" symbol="onTimer"/>
+        <entry filename="D:\\_sb\\SwimPhysio\\garmin_app\\source\\SwimPhysioView.mc" id="52" lineNum="115" parent="globals/SwimPhysioView" pc="268440999" symbol="onTimer"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="7" object="true" symbol="SwimPhysioDebugView"/>
+        <entry id="8389939" method="true" symbol="registerForPhoneAppMessages"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry id="33" method="true" symbol="processSample"/>
+        <entry field="true" id="22" symbol="lastCmd"/>
+        <entry id="39" method="true" symbol="stopRecording"/>
+        <entry id="8" object="true" symbol="SwimPhysioDelegate"/>
+        <entry id="6" object="true" symbol="SwimPhysioApp"/>
+        <entry id="8388638" module="true" symbol="ActivityRecording"/>
+        <entry field="true" id="44" symbol="timer"/>
+        <entry field="true" id="8388890" symbol="sport"/>
+        <entry id="17" method="true" symbol="executeStart"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry id="29" method="true" symbol="onSensorData"/>
+        <entry id="11" method="true" symbol="addToBuffer"/>
+        <entry field="true" id="45" symbol="app"/>
+        <entry id="10" object="true" symbol="SwimPhysioView"/>
+        <entry field="true" id="49" symbol="AppName"/>
+        <entry field="true" id="13" symbol="commsListener"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8389594" symbol="headers"/>
+        <entry field="true" id="24" symbol="manualLaps"/>
+        <entry id="8388631" module="true" symbol="Activity"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="8389081" method="true" symbol="onBack"/>
+        <entry field="true" id="21" symbol="isStrokeDetected"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry id="36" method="true" symbol="setupCommunications"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="34" method="true" symbol="sendCloudSync"/>
+        <entry id="8389079" method="true" symbol="onPreviousPage"/>
+        <entry field="true" id="8390134" symbol="sampleRate"/>
+        <entry id="8388987" method="true" symbol="vibrate"/>
+        <entry id="32" method="true" symbol="processCommand"/>
+        <entry field="true" id="16" symbol="currentViewIndex"/>
+        <entry id="8390648" symbol="accelerometer"/>
+        <entry id="8388637" module="true" symbol="Communications"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry id="8388828" method="true" symbol="onError"/>
+        <entry id="38" method="true" symbol="startCountdown"/>
+        <entry id="8389844" symbol="responseType"/>
+        <entry field="true" id="46" symbol="lastHr"/>
+        <entry id="26" method="true" symbol="nextView"/>
+        <entry field="true" id="8390077" symbol="accelerometerData"/>
+        <entry field="true" id="8390438" symbol="enabled"/>
+        <entry id="8388786" method="true" symbol="method"/>
+        <entry id="8388644" module="true" symbol="System"/>
+        <entry id="8389619" method="true" symbol="onSelect"/>
+        <entry id="8388645" module="true" symbol="Time"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry field="true" id="40" symbol="strokeDebounce"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="48" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389123" method="true" symbol="onShow"/>
+        <entry id="8388643" module="true" symbol="Sensor"/>
+        <entry id="27" method="true" symbol="onAppMessage"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry field="true" id="41" symbol="strokeThreshold"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry field="true" id="23" symbol="lastStrokeTime"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="31" method="true" symbol="previousView"/>
+        <entry id="8389279" method="true" symbol="onStart"/>
+        <entry field="true" id="8388891" symbol="subSport"/>
+        <entry id="5" object="true" symbol="GlobalCommsListener"/>
+        <entry field="true" id="14" symbol="countdownTimer"/>
+        <entry field="true" id="12" symbol="algoStrokes"/>
+        <entry field="true" id="8388892" symbol="name"/>
+        <entry id="8388641" module="true" symbol="Math"/>
+        <entry field="true" id="47" symbol="version"/>
+        <entry id="30" method="true" symbol="onWebResponse"/>
+        <entry field="true" id="20" symbol="imuBufferZ"/>
+        <entry field="true" id="19" symbol="imuBufferY"/>
+        <entry field="true" id="18" symbol="imuBufferX"/>
+        <entry id="28" method="true" symbol="onCountdownStep"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="9" object="true" symbol="SwimPhysioIMUView"/>
+        <entry id="8389281" method="true" symbol="onStop"/>
+        <entry id="8390074" method="true" symbol="registerSensorDataListener"/>
+        <entry field="true" id="8388734" symbol="elapsedDistance"/>
+        <entry id="8388829" method="true" symbol="onComplete"/>
+        <entry id="50" symbol="elapsedLaps"/>
+        <entry id="8388646" module="true" object="true" symbol="Timer"/>
+        <entry id="51" symbol="strokes"/>
+        <entry id="8388636" module="true" symbol="Attention"/>
+        <entry id="42" method="true" symbol="transmitBuffer"/>
+        <entry id="37" method="true" symbol="setupSensors"/>
+        <entry id="8389125" method="true" symbol="onHide"/>
+        <entry id="8391945" method="true" symbol="getView"/>
+        <entry field="true" id="35" symbol="session"/>
+        <entry id="52" symbol="gyro"/>
+        <entry id="8389078" method="true" symbol="onNextPage"/>
+        <entry field="true" id="25" symbol="metricsBuffer"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+        <entry id="43" method="true" symbol="onTimer"/>
+        <entry field="true" id="15" symbol="countdownValue"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435696" name="mag" stackId="1" startPc="268435607"/>
+        <entry endPc="268435695" name="now" stackId="2" startPc="268435610"/>
+        <entry arg="true" endPc="268435812" name="duty" stackId="1" startPc="268435746"/>
+        <entry arg="true" endPc="268435812" name="dur" stackId="2" startPc="268435746"/>
+        <entry arg="true" endPc="268436069" name="data" stackId="1" startPc="268435813"/>
+        <entry endPc="268436054" name="cmd" stackId="2" startPc="268435831"/>
+        <entry arg="true" endPc="268436093" name="code" stackId="1" startPc="268436070"/>
+        <entry arg="true" endPc="268436093" name="data" stackId="2" startPc="268436070"/>
+        <entry arg="true" endPc="268436135" name="state" stackId="1" startPc="268436094"/>
+        <entry arg="true" endPc="268436403" name="hr" stackId="1" startPc="268436288"/>
+        <entry arg="true" endPc="268436403" name="laps" stackId="2" startPc="268436288"/>
+        <entry arg="true" endPc="268436403" name="dur" stackId="3" startPc="268436288"/>
+        <entry arg="true" endPc="268436403" name="strokes" stackId="4" startPc="268436288"/>
+        <entry arg="true" endPc="268436801" name="data" stackId="1" startPc="268436511"/>
+        <entry endPc="268436797" name="accel" stackId="2" startPc="268436536"/>
+        <entry endPc="268436797" name="x" stackId="3" startPc="268436536"/>
+        <entry endPc="268436797" name="y" stackId="4" startPc="268436536"/>
+        <entry endPc="268436797" name="z" stackId="5" startPc="268436536"/>
+        <entry endPc="268436797" name="i" stackId="6" startPc="268436585"/>
+        <entry endPc="268436787" name="ax" stackId="7" startPc="268436585"/>
+        <entry endPc="268436787" name="ay" stackId="8" startPc="268436585"/>
+        <entry endPc="268436787" name="az" stackId="9" startPc="268436585"/>
+        <entry endPc="268436787" name="mag" stackId="10" startPc="268436585"/>
+        <entry arg="true" endPc="268436882" name="index" stackId="1" startPc="268436802"/>
+        <entry arg="true" endPc="268436892" name="state" stackId="1" startPc="268436883"/>
+        <entry endPc="268437109" name="info" stackId="1" startPc="268436905"/>
+        <entry endPc="268437109" name="laps" stackId="2" startPc="268436905"/>
+        <entry endPc="268437109" name="summary" stackId="3" startPc="268436905"/>
+        <entry endPc="268437304" name="e" stackId="1" startPc="268437276"/>
+        <entry arg="true" endPc="268437328" name="msg" stackId="1" startPc="268437311"/>
+        <entry endPc="268437470" name="chunkSize" stackId="1" startPc="268437348"/>
+        <entry endPc="268437470" name="i" stackId="2" startPc="268437372"/>
+        <entry endPc="268437460" name="end" stackId="3" startPc="268437372"/>
+        <entry endPc="268437658" name="chunkSize" stackId="4" startPc="268437490"/>
+        <entry endPc="268437658" name="i" stackId="5" startPc="268437514"/>
+        <entry endPc="268437648" name="end" stackId="6" startPc="268437514"/>
+        <entry endPc="268437924" name="e" stackId="1" startPc="268437896"/>
+        <entry arg="true" endPc="268438017" name="data" stackId="1" startPc="268437942"/>
+        <entry endPc="268438016" name="url" stackId="2" startPc="268437945"/>
+        <entry endPc="268438016" name="options" stackId="3" startPc="268437945"/>
+        <entry arg="true" endPc="268438848" name="dc" stackId="1" startPc="268438126"/>
+        <entry endPc="268438847" name="w" stackId="2" startPc="268438129"/>
+        <entry endPc="268438847" name="app" stackId="3" startPc="268438129"/>
+        <entry endPc="268438847" name="actInfo" stackId="4" startPc="268438129"/>
+        <entry endPc="268438847" name="settings" stackId="5" startPc="268438129"/>
+        <entry endPc="268438847" name="font" stackId="6" startPc="268438129"/>
+        <entry endPc="268438847" name="step" stackId="7" startPc="268438129"/>
+        <entry endPc="268438847" name="y" stackId="8" startPc="268438129"/>
+        <entry endPc="268438818" name="dist" stackId="9" startPc="268438527"/>
+        <entry endPc="268438818" name="laps" stackId="10" startPc="268438527"/>
+        <entry endPc="268438818" name="nativeStrokes" stackId="11" startPc="268438527"/>
+        <entry arg="true" endPc="268439755" name="dc" stackId="1" startPc="268439141"/>
+        <entry endPc="268439754" name="w" stackId="2" startPc="268439144"/>
+        <entry endPc="268439754" name="h" stackId="3" startPc="268439144"/>
+        <entry endPc="268439754" name="sensorInfo" stackId="4" startPc="268439144"/>
+        <entry endPc="268439754" name="font" stackId="5" startPc="268439144"/>
+        <entry endPc="268439754" name="xtiny" stackId="6" startPc="268439144"/>
+        <entry endPc="268439754" name="step" stackId="7" startPc="268439144"/>
+        <entry endPc="268439754" name="y" stackId="8" startPc="268439144"/>
+        <entry endPc="268439754" name="app" stackId="9" startPc="268439144"/>
+        <entry endPc="268439499" name="acc" stackId="10" startPc="268439387"/>
+        <entry endPc="268439663" name="gyro" stackId="11" startPc="268439561"/>
+        <entry arg="true" endPc="268440719" name="dc" stackId="1" startPc="268439863"/>
+        <entry endPc="268440718" name="w" stackId="2" startPc="268439866"/>
+        <entry endPc="268440718" name="h" stackId="3" startPc="268439866"/>
+        <entry endPc="268440718" name="app" stackId="4" startPc="268439866"/>
+        <entry endPc="268440718" name="actInfo" stackId="5" startPc="268439866"/>
+        <entry endPc="268440718" name="info" stackId="6" startPc="268439866"/>
+        <entry endPc="268440718" name="durMs" stackId="7" startPc="268439866"/>
+        <entry endPc="268440718" name="minutes" stackId="8" startPc="268439866"/>
+        <entry endPc="268440718" name="seconds" stackId="9" startPc="268439866"/>
+        <entry endPc="268440718" name="hundredths" stackId="10" startPc="268439866"/>
+        <entry endPc="268440718" name="timeStr" stackId="11" startPc="268439866"/>
+        <entry endPc="268440718" name="tinyH" stackId="12" startPc="268439866"/>
+        <entry endPc="268440718" name="xtinyH" stackId="13" startPc="268439866"/>
+        <entry endPc="268440718" name="valFont" stackId="14" startPc="268439866"/>
+        <entry endPc="268440718" name="valH" stackId="15" startPc="268439866"/>
+        <entry endPc="268440718" name="valY" stackId="16" startPc="268439866"/>
+        <entry endPc="268440718" name="labY" stackId="17" startPc="268439866"/>
+        <entry endPc="268440718" name="laps" stackId="18" startPc="268439866"/>
+        <entry endPc="268440718" name="hasPhone" stackId="19" startPc="268439866"/>
+        <entry endPc="268441009" name="info" stackId="1" startPc="268440723"/>
+        <entry endPc="268441009" name="actInfo" stackId="2" startPc="268440723"/>
+        <entry endPc="268441009" name="app" stackId="3" startPc="268440723"/>
+        <entry endPc="268441009" name="hr" stackId="4" startPc="268440723"/>
+        <entry endPc="268441009" name="dur" stackId="5" startPc="268440723"/>
+        <entry endPc="268441009" name="laps" stackId="6" startPc="268440723"/>
+        <entry endPc="268441009" name="strokes" stackId="7" startPc="268440723"/>
+    </localVars>
+    <deviceInfo deviceVersion="5c7ae9cf907f88c116a91dc4ffd75be9b5b7d2e9" partNumber="006-B4432-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="49" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/GlobalCommsListener" offset="143" parentId="globals" symbolId="GlobalCommsListener" type="class"/>
+        <dataEntry label="globals/Rez" offset="205" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/SwimPhysioApp" offset="249" parentId="globals" symbolId="SwimPhysioApp" type="class"/>
+        <dataEntry label="globals/SwimPhysioDebugView" offset="626" parentId="globals" symbolId="SwimPhysioDebugView" type="class"/>
+        <dataEntry label="globals/SwimPhysioDelegate" offset="715" parentId="globals" symbolId="SwimPhysioDelegate" type="class"/>
+        <dataEntry label="globals/SwimPhysioIMUView" offset="804" parentId="globals" symbolId="SwimPhysioIMUView" type="class"/>
+        <dataEntry label="globals/SwimPhysioView" offset="893" parentId="globals" symbolId="SwimPhysioView" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="1000" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="1035" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435471" name="&lt;init&gt;" parent="GlobalCommsListener" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435491" name="&lt;init&gt;" parent="Rez" startPc="268435472">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435539" name="&lt;init&gt;" parent="SwimPhysioApp" startPc="268435492">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435551" name="&lt;init&gt;" parent="SwimPhysioDebugView" startPc="268435540">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435563" name="&lt;init&gt;" parent="SwimPhysioDelegate" startPc="268435552">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435575" name="&lt;init&gt;" parent="SwimPhysioIMUView" startPc="268435564">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435587" name="&lt;init&gt;" parent="SwimPhysioView" startPc="268435576">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onError" parent="GlobalCommsListener">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onComplete" parent="GlobalCommsListener">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435606" name="initialize" parent="GlobalCommsListener" startPc="268435588">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435696" name="processSample" parent="SwimPhysioApp" startPc="268435607">
+            <param id="mag"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435745" name="getInitialView" parent="SwimPhysioApp" startPc="268435697">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435812" name="vibrate" parent="SwimPhysioApp" startPc="268435746">
+            <param id="duty"/>
+            <param id="dur"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436069" name="processCommand" parent="SwimPhysioApp" startPc="268435813">
+            <param id="data"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436093" name="onWebResponse" parent="SwimPhysioApp" startPc="268436070">
+            <param id="code"/>
+            <param id="data"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436135" name="onStart" parent="SwimPhysioApp" startPc="268436094">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436202" name="previousView" parent="SwimPhysioApp" startPc="268436136">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436287" name="startCountdown" parent="SwimPhysioApp" startPc="268436203">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436403" name="addToBuffer" parent="SwimPhysioApp" startPc="268436288">
+            <param id="hr"/>
+            <param id="laps"/>
+            <param id="dur"/>
+            <param id="strokes"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436510" name="onCountdownStep" parent="SwimPhysioApp" startPc="268436404">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436801" name="onSensorData" parent="SwimPhysioApp" startPc="268436511">
+            <param id="data"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436882" name="getView" parent="SwimPhysioApp" startPc="268436802">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436892" name="onStop" parent="SwimPhysioApp" startPc="268436883">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437124" name="stopRecording" parent="SwimPhysioApp" startPc="268436893">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437191" name="nextView" parent="SwimPhysioApp" startPc="268437125">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437310" name="setupSensors" parent="SwimPhysioApp" startPc="268437192">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437328" name="onAppMessage" parent="SwimPhysioApp" startPc="268437311">
+            <param id="msg"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437686" name="transmitBuffer" parent="SwimPhysioApp" startPc="268437329">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437733" name="setupCommunications" parent="SwimPhysioApp" startPc="268437687">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437941" name="executeStart" parent="SwimPhysioApp" startPc="268437734">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438017" name="sendCloudSync" parent="SwimPhysioApp" startPc="268437942">
+            <param id="data"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438032" name="initialize" parent="SwimPhysioApp" startPc="268438018">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438066" name="onShow" parent="SwimPhysioDebugView" startPc="268438033">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438110" name="initialize" parent="SwimPhysioDebugView" startPc="268438067">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438125" name="onHide" parent="SwimPhysioDebugView" startPc="268438111">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438848" name="onUpdate" parent="SwimPhysioDebugView" startPc="268438126">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438862" name="onTimer" parent="SwimPhysioDebugView" startPc="268438849">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438939" name="onBack" parent="SwimPhysioDelegate" startPc="268438863">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438955" name="onPreviousPage" parent="SwimPhysioDelegate" startPc="268438940">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438987" name="initialize" parent="SwimPhysioDelegate" startPc="268438956">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439032" name="onSelect" parent="SwimPhysioDelegate" startPc="268438988">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439048" name="onNextPage" parent="SwimPhysioDelegate" startPc="268439033">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439081" name="onShow" parent="SwimPhysioIMUView" startPc="268439049">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439125" name="initialize" parent="SwimPhysioIMUView" startPc="268439082">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439140" name="onHide" parent="SwimPhysioIMUView" startPc="268439126">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439755" name="onUpdate" parent="SwimPhysioIMUView" startPc="268439141">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439769" name="onTimer" parent="SwimPhysioIMUView" startPc="268439756">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439803" name="onShow" parent="SwimPhysioView" startPc="268439770">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439847" name="initialize" parent="SwimPhysioView" startPc="268439804">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439862" name="onHide" parent="SwimPhysioView" startPc="268439848">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440719" name="onUpdate" parent="SwimPhysioView" startPc="268439863">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441010" name="onTimer" parent="SwimPhysioView" startPc="268440720">
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

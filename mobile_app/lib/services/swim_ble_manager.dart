@@ -11,12 +11,13 @@ class SwimBleManager {
   final StreamController<String> _rxStreamController = StreamController<String>.broadcast();
   Stream<String> get rxStream => _rxStreamController.stream;
 
+  final StreamController<String> _eventController = StreamController<String>.broadcast();
+  Stream<String> get eventStream => _eventController.stream;
+
   bool isAdvertising = false;
   bool _isSubscribed = false;
-  Timer? _watchdogTimer;
 
   Future<void> initialize() async {
-    // Request BLE permissions
     await [
       Permission.bluetooth,
       Permission.bluetoothAdvertise,
@@ -30,47 +31,22 @@ class SwimBleManager {
       debugPrint("BlePeripheral initialize err: $e");
     }
 
-    // Set callback strictly before adding services
     BlePeripheral.setBleStateChangeCallback((state) {
       debugPrint("BLE State changed: $state");
     });
   }
 
-  Future<void> stopAdvertising() async {
-    try {
-      await BlePeripheral.stopAdvertising();
-      isAdvertising = false;
-    } catch (e) {
-      debugPrint("BlePeripheral stopAdvertising err: $e");
-    }
-  }
-
-  void _startWatchdog() {
-    _watchdogTimer?.cancel();
-    _watchdogTimer = Timer.periodic(const Duration(seconds: 15), (timer) async {
-      // If we have no subscription, the watch is likely "stuck" in discovery.
-      // Restarting advertising can help the watch refresh its GATT cache.
-      if (!_isSubscribed) {
-        debugPrint("BLE Watchdog: No subscription detected. Refreshing advertising...");
-        await startAdvertising();
-      }
-    });
-  }
-
   Future<void> startAdvertising() async {
     try {
-      // Always stop first to ensure a clean state
       await BlePeripheral.stopAdvertising();
       isAdvertising = false;
-
-      // Destroy any existing services so we can rebuild the pipe cleanly
       await BlePeripheral.clearServices();
 
-      // Register callbacks BEFORE creating the service to avoid race conditions on auto-reconnect
       BlePeripheral.setWriteRequestCallback((String deviceId, String characteristicId, int offset, Uint8List? value) {
         if (characteristicId.toLowerCase() == rxCharacteristicUuid.toLowerCase() && value != null) {
           try {
             final str = String.fromCharCodes(value);
+            _eventController.add("GATT DATA: $str"); // Raw Log for Debug
             _rxStreamController.add(str);
           } catch (e) {
             debugPrint("Failed to decode BT data: $e");
@@ -81,21 +57,15 @@ class SwimBleManager {
 
       BlePeripheral.setCharacteristicSubscriptionChangeCallback((String deviceId, String characteristicId, bool isSubscribed, String? name) {
         if (characteristicId.toLowerCase() == txCharacteristicUuid.toLowerCase()) {
-          _lastDeviceId = deviceId;
           debugPrint("Watch ($deviceId / $name) Subscription: $isSubscribed");
           _isSubscribed = isSubscribed;
           _subscriptionController.add(isSubscribed);
-          if (isSubscribed) {
-            _watchdogTimer?.cancel();
-          } else {
-            _startWatchdog();
-          }
         }
       });
 
       BlePeripheral.setReadRequestCallback((String deviceId, String characteristicId, int offset, Uint8List? value) {
         if (characteristicId.toLowerCase() == txCharacteristicUuid.toLowerCase()) {
-          return ReadRequestResult(value: _currentTxBytes ?? Uint8List.fromList("IDLE:0".codeUnits));
+          return ReadRequestResult(value: _currentTxBytes);
         }
         return ReadRequestResult(value: value ?? Uint8List(0)); 
       });
@@ -143,21 +113,18 @@ class SwimBleManager {
   final StreamController<bool> _subscriptionController = StreamController<bool>.broadcast();
   Stream<bool> get subscriptionStream => _subscriptionController.stream;
 
-  String? _lastDeviceId;
-  int _cmdCounter = 1;
-  Uint8List? _currentTxBytes = Uint8List.fromList("IDLE:0".codeUnits);
+  Uint8List _currentTxBytes = Uint8List.fromList("IDLE:0".codeUnits);
 
   Future<void> sendCommand(String command) async {
     try {
-      final uniqueCmd = "$command:${_cmdCounter++}";
-      _currentTxBytes = Uint8List.fromList(uniqueCmd.codeUnits);
-      debugPrint("Sending Command: $uniqueCmd to Device: ${_lastDeviceId ?? 'All'}");
+      _currentTxBytes = Uint8List.fromList(command.codeUnits);
+      debugPrint("GATT Characteristic Updated: $command");
       await BlePeripheral.updateCharacteristic(
         characteristicId: txCharacteristicUuid,
-        value: _currentTxBytes!,
+        value: _currentTxBytes,
       );
     } catch (e) {
-      debugPrint("BlePeripheral sendCommand err: $e");
+      debugPrint("BlePeripheral updateCharacteristic err: $e");
     }
   }
 }

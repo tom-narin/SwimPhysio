@@ -13,7 +13,7 @@ import Toybox.Position;
 import Toybox.Communications;
 
 class SwimPhysioApp extends Application.AppBase {
-    public const APP_VERSION = "0.0.18";
+    public const APP_VERSION = "0.0.22";
     var session = null;
     var lastCmd = "IDLE";
     var manualLaps = 0;
@@ -27,6 +27,7 @@ class SwimPhysioApp extends Application.AppBase {
     var lastRawString = "None";
     var heartbeatTimer = null;
     var lastProcessedCmd = "";
+    var scheduledStartTime as Long = 0L;
     
     var finalDur = 0;
     var finalLaps = 0;
@@ -35,6 +36,12 @@ class SwimPhysioApp extends Application.AppBase {
     var tickCounter = 0;
     var currentViewIndex = 0;
     
+    function pad(val as Number, len as Number) as Lang.String {
+        var s = val.toString();
+        while (s.length() < len) { s = "0" + s; }
+        return s;
+    }
+
     var algoStrokes = 0;
     var lastStrokeTime = 0;
     var strokeThreshold = 1800; 
@@ -50,7 +57,7 @@ class SwimPhysioApp extends Application.AppBase {
     private var metWriteIdx = 0;
     private var metCount = 0;
 
-    private const MAX_IMU = 600; 
+    private const MAX_IMU = 3600; // 6 mins @ 10Hz
     private var bufImuX as Array<Number>;
     private var bufImuY as Array<Number>;
     private var bufImuZ as Array<Number>;
@@ -97,33 +104,17 @@ class SwimPhysioApp extends Application.AppBase {
     }
 
     function sendHeartbeat() as Void {
-        if (bleDelegate == null || isSyncing) { return; }
-        tickCounter = (tickCounter + 1) % 1000;
+        if (bleDelegate == null) { return; }
         
-        if (tickCounter % 2 == 0) {
-            var actInfo = Activity.getActivityInfo();
-            var snsInfo = Sensor.getInfo();
-            var hr = (snsInfo != null && snsInfo.heartRate != null) ? snsInfo.heartRate : ((actInfo != null && actInfo.currentHeartRate != null) ? actInfo.currentHeartRate : lastHr);
-            if (hr != null && hr > 0) { lastHr = hr; } else { hr = lastHr; }
-            
-            var durMs = (session != null) ? ((actInfo != null && actInfo.timerTime != null) ? actInfo.timerTime : 0) : finalDur;
-            var laps = (session != null) ? manualLaps : finalLaps;
-            
-            var state = "I";
-            if (session != null) {
-                state = "R";
-                addMetricsToBuffer(hr, laps, durMs, algoStrokes);
-            } else if (finalDur > 0) { state = "D"; }
-            
-            if (!lastTxStatus.equals("NONE")) {
-                bleDelegate.enqueueWrite(lastTxStatus);
-                lastTxStatus = "NONE";
-            } else {
-                // H:STATE:HR:LAPS:DUR_MS
-                var msg = Lang.format("H:$1$:$2$:$3$:$4$", [state, hr, laps, durMs]);
-                bleDelegate.enqueueWrite(msg);
+        // SCHEDULED START CHECK: If we have a future start time, check if it's time to "Go"
+        if (scheduledStartTime > 0L) {
+            var nowSec = Time.now().value();
+            if (nowSec.toLong() >= (scheduledStartTime / 1000L)) {
+                scheduledStartTime = 0L;
+                executeStart();
             }
         }
+        
         bleDelegate.processCommunication();
     }
 
@@ -131,7 +122,10 @@ class SwimPhysioApp extends Application.AppBase {
         try {
             Sensor.setEnabledSensors([Sensor.SENSOR_HEARTRATE]);
             if (Sensor has :registerSensorDataListener) {
-                var options = { :accelerometer => { :enabled => true, :sampleRate => 10 } };
+                var options = { 
+                    :accelerometer => { :enabled => true, :sampleRate => 10 },
+                    :gyroscope => { :enabled => true, :sampleRate => 10 }
+                };
                 Sensor.registerSensorDataListener(method(:onSensorData), options);
             }
         } catch (e) { System.println("SensErr"); }
@@ -139,7 +133,8 @@ class SwimPhysioApp extends Application.AppBase {
 
     function onSensorData(data as Sensor.SensorData) as Void {
         try {
-            if (data != null && data has :accelerometerData && data.accelerometerData != null) {
+            // Process Accelerometer
+            if (data has :accelerometerData && data.accelerometerData != null) {
                 var accel = data.accelerometerData;
                 var x = accel.x; var y = accel.y; var z = accel.z;
                 if (x != null && x.size() > 0) {
@@ -147,13 +142,28 @@ class SwimPhysioApp extends Application.AppBase {
                     (lastAccel as Array<Number>)[0] = x[lastIdx] as Number;
                     (lastAccel as Array<Number>)[1] = y[lastIdx] as Number;
                     (lastAccel as Array<Number>)[2] = z[lastIdx] as Number;
+                    
                     for (var i = 0; i < x.size(); i++) {
                         var ax = x[i]; var ay = y[i]; var az = z[i];
                         if (ax != null && ay != null && az != null) {
                             processSample(Math.sqrt(ax*ax + ay*ay + az*az));
-                            if (session != null) { addImuToBuffer(ax, ay, az); }
+                            if (session != null) { 
+                                addImuToBuffer(ax, ay, az); 
+                            }
                         }
                     }
+                }
+            }
+            
+            // Process Gyroscope
+            if (data has :gyroscopeData && data.gyroscopeData != null) {
+                var gyro = data.gyroscopeData;
+                var gx = gyro.x; var gy = gyro.y; var gz = gyro.z;
+                if (gx != null && gx.size() > 0) {
+                    var lastIdx = gx.size() - 1;
+                    (lastGyro as Array<Number>)[0] = gx[lastIdx] as Number;
+                    (lastGyro as Array<Number>)[1] = gy[lastIdx] as Number;
+                    (lastGyro as Array<Number>)[2] = gz[lastIdx] as Number;
                 }
             }
         } catch (e) { System.println("SnsDatErr"); }
@@ -187,22 +197,29 @@ class SwimPhysioApp extends Application.AppBase {
     }
 
     function onSyncStep() as Void {
-        if (syncType == 0) {
-            if (syncReadIdx < metCount) {
-                var ptr = (metWriteIdx - metCount + syncReadIdx + MAX_METRICS) % MAX_METRICS;
-                bleDelegate.enqueueWrite(Lang.format("S:$1$:$2$:$3$:$4$", [bufMetHr[ptr], bufMetLaps[ptr], bufMetDur[ptr], bufMetStk[ptr]]));
-                syncReadIdx++;
-            } else { syncType = 1; syncReadIdx = 0; }
-        } else if (syncType == 1) {
-            if (syncReadIdx < imuCount) {
-                var ptr = (imuWriteIdx - imuCount + syncReadIdx + MAX_IMU) % MAX_IMU;
-                bleDelegate.enqueueWrite(Lang.format("A:$1$:$2$:$3$", [bufImuX[ptr], bufImuY[ptr], bufImuZ[ptr]]));
-                syncReadIdx++;
-            } else {
-                isSyncing = false;
-                if (syncTimer != null) { syncTimer.stop(); syncTimer = null; }
-                bleDelegate.enqueueWrite("EV:SYNC_DONE");
-            }
+        if (bleDelegate == null) { return; }
+        
+        // Fill the queue to speed up sync
+        while (bleDelegate.queueCount < bleDelegate.MAX_QUEUE) {
+            if (syncType == 0) {
+                if (syncReadIdx < metCount) {
+                    var ptr = (metWriteIdx - metCount + syncReadIdx + MAX_METRICS) % MAX_METRICS;
+                    bleDelegate.enqueueWrite(Lang.format("S:$1$:$2$:$3$:$4$", [bufMetHr[ptr], bufMetLaps[ptr], bufMetDur[ptr], bufMetStk[ptr]]));
+                    syncReadIdx++;
+                } else { syncType = 1; syncReadIdx = 0; }
+            } else if (syncType == 1) {
+                if (syncReadIdx < imuCount) {
+                    var ptr = (imuWriteIdx - imuCount + syncReadIdx + MAX_IMU) % MAX_IMU;
+                    // Approximating timestamp for IMU (10Hz = 100ms)
+                    bleDelegate.enqueueWrite(Lang.format("A:$1$:$2$:$3$:$4$", [syncReadIdx * 100, bufImuX[ptr], bufImuY[ptr], bufImuZ[ptr]]));
+                    syncReadIdx++;
+                } else {
+                    isSyncing = false;
+                    if (syncTimer != null) { syncTimer.stop(); syncTimer = null; }
+                    bleDelegate.enqueueWrite("EV:SYNC_DONE");
+                    break;
+                }
+            } else { break; }
         }
         bleDelegate.processCommunication();
     }
@@ -218,7 +235,6 @@ class SwimPhysioApp extends Application.AppBase {
             session.stop(); session.save(); session = null;
             if (bleDelegate != null) { bleDelegate.enqueueWrite("EV:STOPPED"); }
             vibrate(100, 500);
-            Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition));
         }
         WatchUi.requestUpdate();
     }
@@ -226,26 +242,70 @@ class SwimPhysioApp extends Application.AppBase {
     function onPosition(info as Position.Info) as Void { }
 
     function processBleCommand(data as Lang.String) as Void {
-        if (data == null || data.equals(lastProcessedCmd)) { return; }
-        lastRawString = data; lastProcessedCmd = data; lastCmd = data;
+        if (data == null || data.equals(lastProcessedCmd)) {
+            return;
+        }
+        lastProcessedCmd = data;
+        lastRawString = data;
         var idx = data.find(":");
         var baseCmd = (idx != null) ? data.substring(0, idx) : data;
         var paramStr = (idx != null) ? data.substring(idx + 1, data.length()) : "";
 
-        if (baseCmd.find("START") != null) {
-            if (session == null) { startCountdown(paramStr.length() > 0 ? paramStr.toNumber() : 5); }
-        } else if (baseCmd.find("STOP") != null) {
-            stopRecording(paramStr.length() > 0 ? paramStr.toNumber() : 0);
-        } else if (baseCmd.find("LAP") != null) {
-            if (session != null && session.isRecording()) { session.addLap(); manualLaps++; vibrate(50, 100); }
-        } else if (baseCmd.find("PING") != null) {
-            pingRxCount++; vibrate(50, 100);
-            // Respond with PR:SEQ:SYSTEM_TIMER_MS
-            lastTxStatus = Lang.format("PR:$1$:$2$", [
-                (idx != null ? data.substring(idx + 1, data.length()) : "1"),
-                System.getTimer()
-            ]);
-        } else if (baseCmd.find("SYNC") != null) { startBurstSync(); }
+        // Determine if this is a polling request (Heartbeat or Ping)
+        var isPolling = (data.find("REQ") != null || data.find("HR") != null || data.find("PING") != null);
+        
+        // Execute command if it's new OR if it's a polling request
+        if (!data.equals(lastProcessedCmd) || isPolling) {
+            lastProcessedCmd = data;
+            lastCmd = data;
+
+            // IMMEDIATE ACKNOWLEDGMENT (Double-Check)
+            if (bleDelegate != null && !isPolling) {
+                bleDelegate.enqueueWrite("ACK:" + baseCmd);
+            }
+
+            if (baseCmd.find("START") != null) {
+                if (session == null) { 
+                    scheduledStartTime = paramStr.toLong();
+                    // If no timestamp was sent, start in 1 second
+                    if (scheduledStartTime == 0L) { scheduledStartTime = (Time.now().value().toLong() + 1L) * 1000L; }
+                    vibrate(50, 100); // Confirmation Bip
+                }
+            } else if (baseCmd.find("STOP") != null) {
+                scheduledStartTime = 0L;
+                stopRecording(0);
+            } else if (baseCmd.find("LAP") != null) {
+                if (session != null && session.isRecording()) { session.addLap(); manualLaps++; vibrate(50, 100); }
+            } else if (baseCmd.find("SYNC") != null) {
+                startBurstSync();
+            }
+
+            // Always trigger telemetry if polling
+            if (isPolling) {
+                var actInfo = Activity.getActivityInfo();
+                var snsInfo = Sensor.getInfo();
+                var hr = 0;
+                if (snsInfo != null && snsInfo.heartRate != null) { hr = snsInfo.heartRate; }
+                else if (actInfo != null && actInfo.currentHeartRate != null) { hr = actInfo.currentHeartRate; }
+                lastHr = hr; // Store for internal use but don't force it as a fallback
+                
+                var durMs = (session != null) ? ((actInfo != null && actInfo.timerTime != null) ? actInfo.timerTime : 0) : finalDur;
+                var laps = (session != null) ? manualLaps : finalLaps;
+                
+                var state = "I";
+                if (session != null) { state = "R"; } else if (finalDur > 0) { state = "D"; }
+
+                // Fixed-Width Response (16 bytes): H + State + HR(3) + Laps(2) + Strokes(2) + Dur(7)
+                var msg = "H" + state + pad(hr, 3) + pad(laps, 2) + pad(algoStrokes, 2) + pad(durMs, 7);
+                
+                if (System has :println) { System.println("BLE: Enqueue H=" + msg); }
+                if (bleDelegate != null) { bleDelegate.enqueueWrite(msg); }
+                
+                if (baseCmd.find("PING") != null) {
+                    pingRxCount++; vibrate(50, 100);
+                }
+            }
+        }
         WatchUi.requestUpdate();
     }
 
@@ -268,8 +328,7 @@ class SwimPhysioApp extends Application.AppBase {
 
     function executeStart() as Void {
         try {
-            Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
-            session = ActivityRecording.createSession({:name=>"Swim", :sport=>Activity.SPORT_SWIMMING, :subSport=>Activity.SUB_SPORT_OPEN_WATER});
+            session = ActivityRecording.createSession({:name=>"Swim", :sport=>Activity.SPORT_GENERIC, :subSport=>Activity.SUB_SPORT_GENERIC});
             session.start(); manualLaps = 0; algoStrokes = 0; finalDur = 0; finalLaps = 0; resetBuffers();
             vibrate(100, 500);
             if (bleDelegate != null) { bleDelegate.enqueueWrite("EV:STARTED"); }

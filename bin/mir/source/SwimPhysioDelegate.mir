@@ -1,0 +1,159 @@
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [WatchUi,1,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [System,2,14,20]; ]
+import Toybox.System;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Application,3,14,25]; ]
+import Toybox.Application;
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 5; @symbol_classdef = [SwimPhysioDelegate,5,6,24]; @symbol_extends<0> = [WatchUi,5,33,40]; @symbol_extends<1> = [BehaviorDelegate,5,41,57]; ]
+class SwimPhysioDelegate extends WatchUi.BehaviorDelegate {
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 5; ]
+    static
+    <init> {
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 6; @position = 8; @symbol_vardef = [app,6,8,11]; ]
+    var app;
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 8; @symbol_functiondef = [initialize,8,13,23]; ]
+    function initialize() as Void {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_8_26_11_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 9 8 ]
+        symbol [ BehaviorDelegate %tmp.2 9 8 24 ];
+        %tmp.2 = getv ? :BehaviorDelegate;
+        symbol [ initialize %tmp.3 9 25 35 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 10 8 ]
+        symbol [ Application %tmp.4 10 14 25 ];
+        %tmp.4 = getm $.Toybox.Application;
+        symbol [ getApp %tmp.5 10 26 32 ];
+        %tmp.5 = getv function %tmp.4 :getApp;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        symbol [ app ? 10 8 11 ];
+        putv self :app %tmp.6;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_8_26_11_4_stop:
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 14; @symbol_functiondef = [onSelect,14,13,21]; ]
+    function onSelect() {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_14_24_21_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 15 8 ]
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_15_8_19_8_if_stmt:
+        symbol [ app %tmp.2 15 12 15 ];
+        %tmp.2 = getv ? :app;
+        symbol [ session %tmp.3 15 16 23 ];
+        %tmp.3 = getv %tmp.2 :session;
+        %tmp.4 = null;
+        %tmp.5 = eq %tmp.3 %tmp.4;
+        bf %tmp.5 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_15_8_19_8_if_else_false;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_15_8_19_8_if_true:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_15_33_17_8_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 16 12 ]
+        symbol [ app %tmp.7 16 12 15 ];
+        %tmp.7 = getv ? :app;
+        symbol [ startCountdown %tmp.8 16 16 30 ];
+        %tmp.8 = getv function %tmp.7 :startCountdown;
+        invoke %tmp.7 %tmp.8();
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_15_33_17_8_stop:
+        goto @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_15_8_19_8_if_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_15_8_19_8_if_else_false:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_17_15_19_8_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 18 12 ]
+        symbol [ app %tmp.10 18 12 15 ];
+        %tmp.10 = getv ? :app;
+        symbol [ stopRecording %tmp.11 18 16 29 ];
+        %tmp.11 = getv function %tmp.10 :stopRecording;
+        invoke %tmp.10 %tmp.11();
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_17_15_19_8_stop:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_15_8_19_8_if_end:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 20 8 ]
+        %tmp.12 = true;
+        ret %tmp.12;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_14_24_21_4_stop:
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 24; @symbol_functiondef = [onBack,24,13,19]; ]
+    function onBack() {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_24_22_31_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 25 8 ]
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_8_29_8_if_stmt:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_12_25_59_begin:
+        symbol [ app %tmp.2 25 12 15 ];
+        %tmp.2 = getv ? :app;
+        symbol [ session %tmp.3 25 16 23 ];
+        %tmp.3 = getv %tmp.2 :session;
+        %tmp.4 = null;
+        %tmp.5 = ne %tmp.3 %tmp.4;
+        bf %tmp.5 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_8_29_8_if_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_35_25_59_true:
+        symbol [ app %tmp.7 25 35 38 ];
+        %tmp.7 = getv ? :app;
+        symbol [ session %tmp.8 25 39 46 ];
+        %tmp.8 = getv %tmp.7 :session;
+        symbol [ isRecording %tmp.9 25 47 58 ];
+        %tmp.9 = getv function %tmp.8 :isRecording;
+        %tmp.10 = invoke %tmp.8 %tmp.9();
+        push %tmp.10;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_35_25_59_end:
+        %tmp.11 = phi [%tmp.5 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_12_25_59_begin] [%tmp.10 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_35_25_59_true] [%tmp.11 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_35_25_59_end];
+        bf %tmp.11 @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_8_29_8_if_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_8_29_8_if_true:
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_62_29_8_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 26 12 ]
+        symbol [ app %tmp.13 26 12 15 ];
+        %tmp.13 = getv ? :app;
+        symbol [ session %tmp.14 26 16 23 ];
+        %tmp.14 = getv %tmp.13 :session;
+        symbol [ addLap %tmp.15 26 24 30 ];
+        %tmp.15 = getv function %tmp.14 :addLap;
+        invoke %tmp.14 %tmp.15();
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 27 12 ]
+        symbol [ app %tmp.17 27 12 15 ];
+        %tmp.17 = getv ? :app;
+        symbol [ vibrate %tmp.18 27 16 23 ];
+        %tmp.18 = getv function %tmp.17 :vibrate;
+        %tmp.19 = 50;
+        %tmp.20 = 100;
+        invoke %tmp.17 %tmp.18(%tmp.19, %tmp.20);
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 28 12 ]
+        %tmp.21 = true;
+        ret %tmp.21;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_62_29_8_stop:
+        goto @D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_8_29_8_if_end;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_25_8_29_8_if_end:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 30 8 ]
+        %tmp.22 = false;
+        ret %tmp.22;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_24_22_31_4_stop:
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 34; @symbol_functiondef = [onNextPage,34,13,23]; ]
+    function onNextPage() {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_34_26_37_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 35 8 ]
+        symbol [ app %tmp.2 35 8 11 ];
+        %tmp.2 = getv ? :app;
+        symbol [ nextView %tmp.3 35 12 20 ];
+        %tmp.3 = getv function %tmp.2 :nextView;
+        invoke %tmp.2 %tmp.3();
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 36 8 ]
+        %tmp.4 = true;
+        ret %tmp.4;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_34_26_37_4_stop:
+    }
+    [ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 39; @symbol_functiondef = [onPreviousPage,39,13,27]; ]
+    function onPreviousPage() {
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_39_30_42_4_start:
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 40 8 ]
+        symbol [ app %tmp.2 40 8 11 ];
+        %tmp.2 = getv ? :app;
+        symbol [ previousView %tmp.3 40 12 24 ];
+        %tmp.3 = getv function %tmp.2 :previousView;
+        invoke %tmp.2 %tmp.3();
+[ "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc" 41 8 ]
+        %tmp.4 = true;
+        ret %tmp.4;
+D___sb_SwimPhysio_garmin_app_source_SwimPhysioDelegate_mc_39_30_42_4_stop:
+    }
+}
+[ @file = "D:\_sb\SwimPhysio\garmin_app\source\SwimPhysioDelegate.mc"; @line = 1; ]
+<init> {
+}
